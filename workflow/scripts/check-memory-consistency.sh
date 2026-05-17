@@ -35,6 +35,7 @@ fi
 
 open_blockers=0
 if [[ -f "$UNRESOLVED" ]]; then
+  set +e
   open_blockers="$(
     awk -F'|' '
       function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
@@ -77,7 +78,11 @@ if [[ -f "$UNRESOLVED" ]]; then
         print c+0
       }
     ' "$UNRESOLVED"
-  )" || exit 1
+  )"
+  _uq_ec=$?
+  set -e
+  if [[ "$_uq_ec" -eq 2 ]]; then exit 2; fi
+  if [[ "$_uq_ec" -ne 0 ]]; then exit 1; fi
 fi
 
 if [[ "$open_blockers" -gt 0 ]]; then

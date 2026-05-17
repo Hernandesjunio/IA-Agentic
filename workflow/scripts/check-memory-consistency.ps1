@@ -90,17 +90,30 @@ if ($openBlockers -gt 0) {
 
 $openContradictions = 0
 if (Test-Path $contradictions) {
+    $resCol = -1
     foreach ($line in Get-Content $contradictions) {
         if ($line -notmatch '^\|') { continue }
-        if ($line -match '^\|[\s-]+\|') { continue }
-
-        $cells = $line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }
-        if ($cells.Count -lt 4) { continue }
-        if ($cells[0].ToLowerInvariant() -eq "id") { continue }
-
-        if ($line.ToLowerInvariant() -match '\|\s*open\s*\|?') {
-            $openContradictions++
+        $low = $line.ToLowerInvariant()
+        if ($low -match '\|\s*id\s*\|' -and ($low -match 'fontes em conflito' -or $low -match '\|fontes\|')) {
+            $resCol = -1
+            $hdr = $line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }
+            for ($i = 0; $i -lt $hdr.Count; $i++) {
+                $h = $hdr[$i].ToLowerInvariant()
+                if ($h -eq 'resolução' -or $h -eq 'resolucao') { $resCol = $i }
+                elseif ($h -match '^status\s*/\s*resolu') { $resCol = $i }
+            }
+            continue
         }
+        if ($line -match '^\|[\s-]+\|') { continue }
+        if ($resCol -lt 0) { continue }
+        $cells = $line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }
+        if ($cells.Count -le $resCol) { continue }
+        $id = $cells[0].ToLowerInvariant()
+        if ([string]::IsNullOrWhiteSpace($id) -or $id -eq 'id') { continue }
+        $val = $cells[$resCol].ToLowerInvariant()
+        if ([string]::IsNullOrWhiteSpace($val)) { continue }
+        $isOpen = $val -match '^(open|pendente|em aberto)$' -or $val -match '^pendente' -or $val -match '^open([^a-z]|$)'
+        if ($isOpen) { $openContradictions++ }
     }
 }
 

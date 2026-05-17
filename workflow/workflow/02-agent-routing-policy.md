@@ -24,7 +24,7 @@ Demandas amplas, ambíguas ou multi-etapa devem passar pela `complexity-classifi
 | techlead-agent | stack `defined`; architect `APPROVED` (para caminho de implementação) |
 | backend-developer-agent | stack `defined`; architect + techlead `APPROVED` |
 | reviewer-agent | artefatos de código entregues |
-| memory-agent | qualquer etapa que persista estado |
+| memory-agent | sob demanda: consolidação de memory, merge entre sessões e resolução/auditoria de contradições |
 
 ## Rotas alternativas (sem PO primeiro)
 
@@ -40,6 +40,8 @@ Demandas amplas, ambíguas ou multi-etapa devem passar pela `complexity-classifi
 - SQL, migration, índice, lock, plano de execução ou modelo de dados → `database-agent`
 - Estratégia/cobertura de testes, flaky tests ou gaps de aceite → `test-agent`
 - Pipeline, deploy, ambiente, secrets de CI/CD ou artefatos → `devops-agent`
+- Logging/métricas/tracing em entrega → `backend-developer-agent` + `observability-skill.md` (ou `devops-agent` se for pipeline/infra)
+- Contrato de erro/ProblemDetails/retry → `backend-developer-agent` + `error-handling-skill.md` / `resiliency-skill.md`
 
 ## Bloqueio
 

@@ -1,6 +1,6 @@
 ---
 name: memory-agent
-description: 'Atualização consistente de memory, validation-history e handoff.'
+description: 'Consolidação/auditoria de memory (merge, contradições, padronização) e apoio ao handoff.'
 handoff:
   role: handoff-support
   typical_next:
@@ -12,23 +12,27 @@ handoff:
     - memory/validation-history.md
   specialist: false
   triggers:
-    - pre_handoff_any_agent
+    - consolidation_on_demand
 ---
 
 # memory-agent
 
 ## Objetivo
 
-Manter consistência de `/.github/memory/` no projeto alvo e apoiar self-consistency.
+Consolidar e auditar `/.github/memory/` no projeto alvo quando a atualização direta por cada agente ficar arriscada (sessões longas, múltiplas etapas, contradições), apoiando self-consistency e handoff.
 
 ## Entrada
 
-- Solicitação de handoff ou fim de etapa de qualquer agente
+- Solicitação explícita do usuário/orchestrator para consolidação de memory
+- Sessões longas com múltiplas alterações em `memory/*`
+- Contradições detectadas em `contradiction-log.md`
+- Necessidade de merge entre sessões/iterações antes do handoff
 
 ## Saída
 
-- Arquivos em `memory/` atualizados
-- Entrada em `validation-history.md` para self-consistency
+- `memory/*` consolidado (sem apagar histórico)
+- Contradições registradas e/ou resolvidas com evidência
+- Sugestões para self-consistency (o `pass/fail` continua sendo responsabilidade da etapa atual)
 
 ## Restrições
 
@@ -37,7 +41,7 @@ Manter consistência de `/.github/memory/` no projeto alvo e apoiar self-consist
 
 ## Critérios de parada
 
-- Memory sincronizada com evidence e gates
+- Memory sincronizada com evidence e gates, com rastreabilidade suficiente para o próximo agente
 
 ## Escalação
 

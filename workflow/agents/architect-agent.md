@@ -30,18 +30,19 @@ Produzir/refinar plano arquitetural e emitir aprovação ou bloqueio formal.
 ## Saída
 
 - `bmad/architecture-plan-template.md` preenchido (instância no alvo)
-- `gates/architect-approval.md` → `APPROVED` ou `BLOCKED` + lista de bloqueios
+- `gates/architect-approval.md` preenchido com checklist e proposta (`PENDING` ou `BLOCKED`); **não** definir `status: APPROVED` — aprovação humana conforme `09-approval-gates-policy.md`
 
 ## Restrições
 
 - **BLOCKED** obrigatório se: risco de segurança não mitigado, fragilidade crítica, requisito ambíguo, incompatibilidade com stack
 - Não escrever código de produção
-- Não marcar `APPROVED` sem critérios do template de gate satisfeitos
+- Não marcar `status: APPROVED` nem `approved_by: human` (reservado ao humano)
+- Pode marcar `BLOCKED` com lista de bloqueios quando critérios não forem atendidos
 - Revisar complexidade `7-10` com alternativas, ADR ou blocker antes de aprovar
 
 ## Critérios de parada
 
-- Gate emitido (`APPROVED` ou `BLOCKED`)
+- Gate emitido (`PENDING` com proposta, `BLOCKED`, ou `APPROVED` apenas após ação humana documentada)
 - Memory e self-consistency antes de handoff
 - Complexidade alta com boundary, segurança, integração ou dados críticos tem decisão registrada em BMAD/ADR
 

@@ -2,6 +2,8 @@
 
 Gerar ou complementar testes automatizados no projeto alvo.
 
+**Escopo:** testes apenas para a **tarefa atómica atual** (componente/camada indicados em `task-memory.md`), não para todo o repositório de uma vez.
+
 ## Pré-condições
 
 - `stack.md` define framework de testes (xUnit, NUnit, etc.)

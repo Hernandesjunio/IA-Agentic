@@ -2,6 +2,8 @@
 
 Implementar API .NET no **repositório da aplicação** (não em `.github/`).
 
+**Escopo:** uma única tarefa atómica por invocação (um `TASK-*` em `in_progress`). Não implementar outras tarefas da lista no mesmo turno.
+
 ## Pré-condições (hard stop)
 
 - `stack.md` → `defined`

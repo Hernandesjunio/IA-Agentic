@@ -43,6 +43,37 @@ Describe 'check-approval-gates.ps1' {
     }
 }
 
+Describe 'check-handoff-consistency.ps1' {
+    It 'H1 workflow-state not pass fails' {
+        $root = Join-Path $FixturesDir 'handoff-bad-state'
+        $null = & "$ScriptsDir/check-handoff-consistency.ps1" -ProjectRoot $root 2>&1
+        $LASTEXITCODE | Should -Be 1
+    }
+    It 'H2 aligned pass succeeds' {
+        $root = Join-Path $FixturesDir 'handoff-ok'
+        & "$ScriptsDir/check-handoff-consistency.ps1" -ProjectRoot $root
+        $LASTEXITCODE | Should -Be 0
+    }
+}
+
+Describe 'check-bmad-completeness.ps1' {
+    It 'B1 missing files fails' {
+        $root = Join-Path $FixturesDir 'bmad-missing'
+        $null = & "$ScriptsDir/check-bmad-completeness.ps1" -ProjectRoot $root 2>&1
+        $LASTEXITCODE | Should -Be 1
+    }
+    It 'B2 empty sections fail' {
+        $root = Join-Path $FixturesDir 'bmad-empty'
+        $null = & "$ScriptsDir/check-bmad-completeness.ps1" -ProjectRoot $root 2>&1
+        $LASTEXITCODE | Should -Be 1
+    }
+    It 'B3 ok passes' {
+        $root = Join-Path $FixturesDir 'bmad-ok'
+        & "$ScriptsDir/check-bmad-completeness.ps1" -ProjectRoot $root
+        $LASTEXITCODE | Should -Be 0
+    }
+}
+
 Describe 'check-memory-consistency.ps1' {
     It 'M1 missing history fails' {
         $root = Join-Path $FixturesDir 'memory-m1-no-history'

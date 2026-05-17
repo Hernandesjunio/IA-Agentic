@@ -170,8 +170,8 @@ Regras práticas:
 ## Handoff Policy
 
 - **Política:** `workflow/workflow/03-handoff-protocol.md`
-- **Antes do handoff:** memory → evidence (se aplicável) → `self-consistency-check.prompt.md` → `workflow-state.md`
-- **Critério:** último `self-consistency` em `validation-history.md` com `pass`
+- **Antes do handoff:** memory → evidence (se aplicável) → `self-consistency-check.prompt.md` → `check-handoff-consistency` (quando disponível) → `workflow-state.md`
+- **Critério:** último `self-consistency` em `validation-history.md` com `pass` (necessário, não suficiente — spot-check humano nas primeiras execuções)
 - **Parar se:** gate insatisfeito, `BLOCKED`, self-consistency `fail`, requisito ambíguo ou blocker crítico `open`
 
 ---
@@ -193,10 +193,13 @@ Executar no **projeto alvo** (`/.github/scripts/`, cópia de `workflow/scripts/`
 | Script | Uso |
 |--------|-----|
 | `check-stack-defined` | Stack com `status: defined` |
-| `check-approval-gates` | Gates architect/techlead |
+| `check-approval-gates` | Gates architect/techlead (`APPROVED` + `approved_by: human`) |
+| `check-bmad-completeness` | Preenchimento mínimo BMAD |
 | `check-memory-consistency` | Consistência de memory |
+| `check-handoff-consistency` | Handoff: memory + `workflow-state` alinhados |
 | `check-evidence-trail` | Trilha de evidence |
-| `validate-solution` | Validação de solução |
+| `build-solution` | Build .NET (quando aplicável) |
+| `validate-solution` | Orquestra validações essenciais |
 | `run-tests` | Testes |
 | `check-format` | Formatação |
 | `collect-workflow-metrics` | Relatório experimentos A–E (Fase 11) |

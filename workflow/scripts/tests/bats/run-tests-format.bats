@@ -24,3 +24,15 @@ load '../test_helper.bash'
   unset VALIDATION_FORMAT_COMMAND
   assert_ok "$status"
 }
+
+@test "Bld1: build-solution without dotnet and without override fails" {
+  run bash "$SCRIPTS_DIR/build-solution.sh" "$FIXTURES_DIR/run-tests-no-dotnet"
+  assert_fail "$status"
+}
+
+@test "Bld2: build-solution with VALIDATION_BUILD_COMMAND succeeds" {
+  export VALIDATION_BUILD_COMMAND="exit 0"
+  run bash "$SCRIPTS_DIR/build-solution.sh" "$FIXTURES_DIR/run-tests-no-dotnet"
+  unset VALIDATION_BUILD_COMMAND
+  assert_ok "$status"
+}

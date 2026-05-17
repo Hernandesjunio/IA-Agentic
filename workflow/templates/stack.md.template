@@ -1,6 +1,10 @@
 ---
 status: draft
 # draft | defined — obrigatório defined antes de implementação
+project_type: api
+# api | azure-function | worker | mixed
+bootstrap_profile: api-minimal
+# api-minimal | full — ver templates/bootstrap-profiles.md
 updated_at:
 updated_by:
 ---

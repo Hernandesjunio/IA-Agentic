@@ -7,6 +7,8 @@ description: 'Implementar ou revisar APIs ASP.NET Core com camadas, DTOs e evide
 
 Domínio: APIs ASP.NET Core no projeto alvo.
 
+**Skill vs instruction:** esta skill orienta o **agente** (contexto, checklist, handoff). `instructions/backend-api.instructions.md` são regras para o **IDE/Copilot** no projeto alvo após bootstrap.
+
 ## Quando usar
 
 Tarefas `TASK-*` marcadas como API em `task-memory.md`.

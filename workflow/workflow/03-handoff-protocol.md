@@ -4,7 +4,7 @@
 
 1. Atualizar arquivos em `/<alvo>/.github/memory/` relevantes à etapa.
 2. Registrar evidence em `/<alvo>/.github/evidence/` quando aplicável.
-3. Executar **self-consistency check** (`prompts/self-consistency-check.prompt.md`).
+3. Executar **self-consistency check** (`prompts/self-consistency-check.prompt.md`) e, quando aplicável, `check-handoff-consistency` em `/.github/scripts/`.
 4. Confirmar que não há blocker crítico `open` em `unresolved-questions.md`.
 5. Atualizar `workflow-state.md` com fase e próximo agente.
 
@@ -17,6 +17,7 @@ Segundo passo que compara:
 - blockers abertos vs próxima etapa
 - Registra linha em `validation-history.md`: `self-consistency | pass/fail`
 - Em `fail`: não fazer handoff; escalar ou corrigir memory
+- `pass` não substitui revisão humana nas primeiras execuções: spot-check de pelo menos um artefacto (stack, gate, memory ou evidence) antes do handoff
 
 ## Pacote de handoff
 
@@ -31,6 +32,8 @@ Entregar ao próximo agente:
 - Última linha `self-consistency | pass` em `validation-history.md`
 - Evidence relevante para as decisões e validações da etapa
 - Diagrama de handoff/arquitetura atualizado quando o fluxo da entrega mudar
+
+> Nota: o `memory-agent` existe para **consolidação/auditoria** quando necessário (sessões longas, merge, contradições). No fluxo normal, **cada agente** atualiza memory antes do handoff; não dependa do `memory-agent` como passo obrigatório.
 
 ## Critérios de parada
 

@@ -18,6 +18,15 @@ Arquivo: `/<alvo>/.github/gates/architect-approval.md`
 | `APPROVED` | Permite tech lead e planejamento de implementação |
 | `BLOCKED` | Volta ao refinamento; listar bloqueios |
 
+### Metadados obrigatórios quando `APPROVED`
+
+Quando um gate estiver com `status: APPROVED`, o arquivo deve registrar:
+
+- `approved_by: human` *(aprovação humana explícita; agente pode **propor**, mas não deve “auto-aprovar”)*  
+- `updated_at: <ISO8601>` *(quando foi aprovado/atualizado)*  
+- `updated_by: <identidade humana>` *(quem aprovou)*  
+- `evidence_ref:` *(opcional; usar quando fizer sentido ligar a uma evidência, ex.: `.github/evidence/<arquivo>.md`)*  
+
 ### Bloqueios não tolerados (exemplos)
 
 - Requisito de segurança indefinido ou violado
@@ -33,6 +42,10 @@ Arquivo: `/<alvo>/.github/gates/techlead-approval.md`
 
 Mesma semântica `APPROVED` | `BLOCKED`.
 
+### Metadados obrigatórios quando `APPROVED`
+
+Mesma regra do Architect gate: `approved_by: human`, `updated_at`, `updated_by` e `evidence_ref` (opcional).
+
 ### Bloqueios não tolerados (exemplos)
 
 - Plano de execução incompatível com stack
@@ -41,6 +54,21 @@ Mesma semântica `APPROVED` | `BLOCKED`.
 - Tarefas atômicas não decompostas para escopo da entrega
 - Dúvida bloqueante em `unresolved-questions.md` sem ação de desbloqueio
 - Complexidade `4+` sem nota, técnica, confidence, evidence e validação compatíveis
+
+## Protocolo humano de aprovação (para primeiro teste e auditoria)
+
+O mecanismo de gate é propositalmente simples (markdown + validação por script). Para que ele tenha valor de governança:
+
+1. O agente prepara/atualiza o conteúdo do gate, mas mantém `status: PENDING` (ou `BLOCKED` se aplicável).
+2. Um **humano** revisa o checklist e as evidências relevantes no projeto alvo.
+3. O humano altera o gate para `status: APPROVED` e preenche:
+   - `approved_by: human`
+   - `updated_at: <ISO8601>`
+   - `updated_by: <seu nome ou identificador>`
+   - `evidence_ref:` (opcional)
+4. Só depois disso o orchestrator deve rotear para planejamento/implementação.
+
+> Nota: este repositório não consegue impedir tecnicamente que um agente escreva `APPROVED` (isso depende do ambiente/controle de acesso). Por isso, o script de gate valida a presença dos metadados acima para reduzir “aprovação cosmética” sem rastreabilidade.
 
 ## Desenvolvimento
 
@@ -55,4 +83,4 @@ Mesma semântica `APPROVED` | `BLOCKED`.
 ## Scripts
 
 - `check-stack-defined.ps1` / `.sh`
-- `check-approval-gates.ps1`
+- `check-approval-gates.ps1` / `.sh`

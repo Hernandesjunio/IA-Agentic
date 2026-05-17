@@ -2,6 +2,8 @@
 
 Implementar Azure Function no projeto alvo.
 
+**Escopo:** uma única tarefa atómica por invocação (um `TASK-*` em `in_progress`).
+
 ## Pré-condições
 
 Mesmas de `implement-backend-api.prompt.md` + `stack.md` indica Azure Functions.

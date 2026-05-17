@@ -12,6 +12,8 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & "$scriptDir\check-evidence-trail.ps1" -ProjectRoot $ProjectRoot
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+& "$scriptDir\build-solution.ps1" -ProjectRoot $ProjectRoot
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & "$scriptDir\run-tests.ps1" -ProjectRoot $ProjectRoot
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & "$scriptDir\check-format.ps1" -ProjectRoot $ProjectRoot

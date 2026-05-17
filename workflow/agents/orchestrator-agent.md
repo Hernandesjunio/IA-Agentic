@@ -55,9 +55,17 @@ Contradições, falha de scripts de validação, ambiguidade de intenção.
 
 ## Fluxo
 
+0. Diagnóstico de estado (entrada mid-flow)
+   - Se `/.github/workflow-state.md` existir no projeto alvo, ler e identificar a fase atual e o próximo agente esperado.
+   - Evitar reiniciar o fluxo (ou re-executar bootstrap) quando o alvo já estiver em andamento.
+   - Considerar `/.github/` **incompleto** quando faltar qualquer um destes itens mínimos:
+     - `/.github/stack.md`
+     - `/.github/workflow-state.md`
+     - `/.github/gates/architect-approval.md` e `/.github/gates/techlead-approval.md`
+     - `/.github/scripts/` (scripts de validação copiados)
 1. Identificar tipo: `feature` | `refactor` | `bugfix`
 2. Classificar complexidade inicial quando houver ambiguidade, múltiplas áreas ou risco
-3. Executar `bootstrap-target-project.prompt.md` se `.github/` incompleto
+3. Executar `bootstrap-target-project.prompt.md` **apenas** se `.github/` estiver incompleto (ver diagnóstico acima)
 4. Validar `stack.md` e gates via scripts
 5. Rotear conforme `02-agent-routing-policy.md`
 

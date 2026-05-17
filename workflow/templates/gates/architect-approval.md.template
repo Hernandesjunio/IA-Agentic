@@ -1,8 +1,12 @@
 ---
 status: PENDING
 # PENDING | APPROVED | BLOCKED
+approved_by:
+# human | agent
+evidence_ref:
+# referência (ex.: .github/evidence/<arquivo>.md) quando aplicável
 updated_at:
-updated_by: architect-agent
+updated_by:
 ---
 
 # Architect approval gate

@@ -34,5 +34,10 @@
 ## Testes
 
 ## Observabilidade
+## Definition of done (mínimo)
 
-## Definition of done
+- [ ] Escopo técnico está delimitado e alinhado aos critérios de aceite
+- [ ] Tabela de complexidade preenchida (nota/técnica/confidence/evidências)
+- [ ] CoVe preenchido com evidências ou plano de obtenção
+- [ ] Tarefas atômicas têm validação e negative validation (quando aplicável)
+- [ ] Ordem de implementação, testes e observabilidade descritos

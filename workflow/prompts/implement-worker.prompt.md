@@ -2,6 +2,8 @@
 
 Implementar Worker / Console App no projeto alvo.
 
+**Escopo:** uma única tarefa atómica por invocação (um `TASK-*` em `in_progress`).
+
 ## Pré-condições
 
 Mesmas de `implement-backend-api.prompt.md`.

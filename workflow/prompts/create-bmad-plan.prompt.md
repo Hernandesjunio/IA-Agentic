@@ -14,6 +14,8 @@ Gere ou atualize o pacote BMAD no **projeto alvo** (`/.github/bmad/`).
 
 ## Passos
 
+Critérios mínimos por documento: `workflow/workflow/01-bmad-lifecycle.md` e checklists “Definition of done (mínimo)” nos templates BMAD.
+
 1. Preencher `business-brief-template.md` se ausente ou incompleto.
 2. Preencher `model-analysis-template.md` se houver domínio/dados novos.
 3. Esboçar `architecture-plan-template.md` com camadas, boundaries, SOLID/Clean Architecture, segurança e perguntas abertas bloqueantes.

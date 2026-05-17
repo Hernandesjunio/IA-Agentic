@@ -30,3 +30,11 @@
 ## ADRs propostos
 
 ## Riscos arquiteturais
+
+## Definition of done (mínimo)
+
+- [ ] Componentes e boundaries descritos de forma que guiem implementação e testes
+- [ ] Direção de dependências está coerente com Clean Architecture (domínio não depende de infraestrutura)
+- [ ] Integrações externas e contratos estão explicitados (o suficiente para planejamento)
+- [ ] Segurança e resiliência têm decisões/mitigações mínimas (ou decisão explícita de adiar, com risco aceito)
+- [ ] Riscos arquiteturais principais registrados com mitigação/monitoramento

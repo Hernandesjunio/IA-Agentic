@@ -1,7 +1,9 @@
 ---
 status: APPROVED
-updated_at: 2026-05-17
-updated_by: architect-agent
+approved_by: human
+evidence_ref:
+updated_at: 2026-05-17T12:00:00Z
+updated_by: pilot-reviewer
 ---
 
 # Architect approval gate

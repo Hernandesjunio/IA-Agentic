@@ -35,7 +35,7 @@ Plano de execução técnico, decomposição atômica e aprovação para desenvo
 
 - `bmad/execution-plan-template.md` preenchido
 - `task-memory.md` com tarefas atômicas
-- `gates/techlead-approval.md` → `APPROVED` ou `BLOCKED`
+- `gates/techlead-approval.md` preenchido com checklist e proposta (`PENDING` ou `BLOCKED`); **não** definir `status: APPROVED` — aprovação humana conforme `09-approval-gates-policy.md`
 
 ## Restrições
 
@@ -43,6 +43,7 @@ Plano de execução técnico, decomposição atômica e aprovação para desenvo
 - **BLOCKED** se complexidade `7+` não tiver técnica, riscos, evidence e validação suficientes
 - Não iniciar implementação — apenas planejar
 - Alinado a `09-approval-gates-policy.md`
+- Não marcar `status: APPROVED` nem `approved_by: human` (reservado ao humano)
 
 ## Critérios de parada
 

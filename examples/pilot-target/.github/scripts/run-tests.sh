@@ -15,12 +15,22 @@ if [[ -f "$stack_file" ]] && grep -Eiq 'dotnet|\.NET|C#|xUnit|NUnit|MSTest|ASP\.
   requires_dotnet=true
 fi
 
+find_first() {
+  local pattern="$1"
+  shopt -s nullglob globstar 2>/dev/null || true
+  local matches=( $pattern )
+  shopt -u nullglob globstar 2>/dev/null || true
+  if [[ ${#matches[@]} -gt 0 ]]; then
+    printf '%s\n' "${matches[0]}"
+    return 0
+  fi
+  return 1
+}
+
 if command -v dotnet >/dev/null 2>&1; then
   target=""
-  for pattern in "*.sln" "*.slnx" "src/*.sln" "src/*.slnx" "tests/**/*.csproj"; do
-    matches=( $pattern )
-    if [[ -e "${matches[0]}" ]]; then
-      target="${matches[0]}"
+  for pattern in "*.sln" "*.slnx" "src/*.sln" "src/*.slnx" "tests/**/*.csproj" "**/*.csproj"; do
+    if target="$(find_first "$pattern")"; then
       break
     fi
   done

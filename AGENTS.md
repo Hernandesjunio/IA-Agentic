@@ -26,7 +26,9 @@ Mapa operacional para agentes de IA (Cursor, Copilot, MCP). Este repositório é
 | `workflow/instructions/` | Instruções Copilot/IDE por área |
 | `workflow/templates/` | Moldes copiados ao alvo no bootstrap (BMAD, memory, evidence, gates, ADR, diagrams) |
 | `workflow/scripts/` | Scripts de validação (copiados ao alvo) |
+| `workflow/scripts/tests/` | Testes de contrato (BATS / Pester) dos scripts em `workflow/scripts/` |
 | `workflow/copilot/` | Instruções de referência do repo workflow |
+| `README.md` | Visão geral do repositório, início rápido e testes dos scripts de workflow |
 | `docs/` | REQUIREMENTS, Prompt, fases de implementação |
 | `.cursor/rules/` | Regras do IDE (ex.: conventional commits) |
 

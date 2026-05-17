@@ -1,6 +1,6 @@
 # Workflow scripts — plano de testes automatizados (Bash + PowerShell)
 
-Status: proposto  
+Status: implementado (BATS + runner Pester; Pester opcional se módulo instalado)  
 Escopo: `workflow/scripts/*.sh` e `workflow/scripts/*.ps1` (16 ficheiros, 8 pares lógicos)  
 Data: 2026-05-17  
 Objetivo: máxima cobertura prática dos **contratos operacionais** (exit codes, mensagens críticas, ausência de falsos positivos/negativos) e **paridade sh ↔ ps1**, sem duplicar lógica de negócio nos testes.

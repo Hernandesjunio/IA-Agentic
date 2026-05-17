@@ -8,7 +8,7 @@ Plano atômico + validação reduz retrabalho e falhas de regra de negócio.
 
 | Métrica | Medição | Meta |
 |---------|---------|------|
-| Build/test | `validate-solution` + `run-tests` exit 0 | Por aceite |
+| Build/test/format | `validate-solution` exit 0 | Por aceite |
 | Retrabalho | Tarefas `task-memory` `done` → reabertas | ↓ vs baseline |
 | Falhas de regra de negócio | Bugs pós-merge vs critérios BMAD brief | ↓ vs baseline |
 | Testes passando | Saída `dotnet test` / equivalente | 100% do escopo planejado |
@@ -21,4 +21,4 @@ Plano atômico + validação reduz retrabalho e falhas de regra de negócio.
 
 ## Evidência
 
-`command-execution-report-template.md`, `task-memory.md`.
+`validation-report-template.md`, `command-execution-report-template.md`, `task-memory.md`.

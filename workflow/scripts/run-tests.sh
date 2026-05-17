@@ -1,9 +1,45 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="${1:-.}"
+ALLOW_SKIP="${ALLOW_VALIDATION_SKIP:-false}"
 cd "$ROOT"
-if command -v dotnet >/dev/null 2>&1; then
-  dotnet test
-else
-  echo "WARN: dotnet not found; configure test command" >&2
+
+if [[ -n "${VALIDATION_TEST_COMMAND:-}" ]]; then
+  bash -lc "$VALIDATION_TEST_COMMAND"
+  exit $?
 fi
+
+stack_file=".github/stack.md"
+requires_dotnet=false
+if [[ -f "$stack_file" ]] && grep -Eiq 'dotnet|\.NET|C#|xUnit|NUnit|MSTest|ASP\.NET' "$stack_file"; then
+  requires_dotnet=true
+fi
+
+if command -v dotnet >/dev/null 2>&1; then
+  target=""
+  for pattern in "*.sln" "*.slnx" "src/*.sln" "src/*.slnx" "tests/**/*.csproj"; do
+    matches=( $pattern )
+    if [[ -e "${matches[0]}" ]]; then
+      target="${matches[0]}"
+      break
+    fi
+  done
+  if [[ -n "$target" ]]; then
+    dotnet test "$target"
+    exit $?
+  fi
+  echo "ERROR: dotnet found, but no solution or test project was found" >&2
+  exit 1
+fi
+
+if [[ "$ALLOW_SKIP" == "true" ]]; then
+  echo "SKIP: test toolchain unavailable; skip explicitly allowed by ALLOW_VALIDATION_SKIP=true" >&2
+  exit 0
+fi
+
+if [[ "$requires_dotnet" == true ]]; then
+  echo "ERROR: dotnet CLI not found for .NET stack" >&2
+else
+  echo "ERROR: configure VALIDATION_TEST_COMMAND for this stack or set ALLOW_VALIDATION_SKIP=true with evidence" >&2
+fi
+exit 1

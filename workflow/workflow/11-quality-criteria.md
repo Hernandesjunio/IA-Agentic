@@ -23,10 +23,26 @@ Métricas para avaliar se a esteira melhora o desenvolvimento (comparar com/sem 
 
 | Métrica | Como medir | Meta |
 |---------|------------|------|
-| Build/test | `validate-solution` + `run-tests` exit 0 no alvo | Por critério de aceite |
+| Build/test/format | `validate-solution` exit 0 no alvo | Por critério de aceite |
 | Retrabalho | Tarefas `task-memory` reabertas após `done` | Tendência ↓ vs baseline |
 | Falhas de regra de negócio | Bugs pós-merge ligados a requisito documentado em BMAD | Tendência ↓ |
 | Clareza de handoff | Próximo agente executa sem re-perguntar itens em `project-facts` | Qualitativo (review) |
+
+## Segurança e CI
+
+| Métrica | Como medir | Meta |
+|---------|------------|------|
+| SAST/CodeQL condicional | Pipeline ou validation report quando stack exigir GitHub Actions/SAST | 100% dos alvos aplicáveis |
+| Secrets no repo | Revisão/security scan sem findings críticos | 0 |
+| CI mínimo | build, test, format, security scan e artifacts/evidence definidos | 100% dos alvos com CI |
+| Agent safety | Operações fora de allowlist ou sem evidence | 0 |
+
+## Arquitetura e complexidade
+
+| Métrica | Como medir | Meta |
+|---------|------------|------|
+| Complexidade registrada | Execution plan com nota/técnica/confidence para complexidade 4+ | 100% |
+| Boundaries preservados | Review sem violação Domain/Application/Infrastructure/API | 0 violações críticas |
 
 ## Operacional
 

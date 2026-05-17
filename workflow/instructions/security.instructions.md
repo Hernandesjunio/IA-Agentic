@@ -16,6 +16,14 @@
 ## Dependências
 
 - Alertar pacotes vulneráveis (`dotnet list package --vulnerable`).
+- CodeQL/SAST quando a stack ou CI/CD do alvo usar GitHub Actions ou exigir varredura.
+
+## Agent safety
+
+- Fail-closed para auth, autorização, secrets, PII e escopo de permissões ambíguos.
+- Usar menor privilégio em tokens, roles, service principals e permissões de pipeline.
+- Registrar audit/evidence para comandos de segurança, findings e decisões de aceite de risco.
+- Não mascarar findings críticos como warnings; recomendar gate `BLOCKED`.
 
 ## Gate
 

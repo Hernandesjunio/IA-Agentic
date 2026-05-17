@@ -7,18 +7,23 @@ Revisão de segurança (threats, secrets, auth) no projeto alvo.
 ## Entrada
 
 - Plano arquitetural ou código para revisão
+- `stack.md`, CI/CD previsto e evidence de validações
 
 ## Saída
 
 - Findings em evidence; pode recomendar `BLOCKED` ao architect
+- Recomendação SAST/CodeQL quando GitHub Actions ou política do alvo exigir
 
 ## Restrições
 
 - Falhas críticas não podem ser ignoradas no caminho para APPROVED
+- Fail-closed para auth, secrets, dados sensíveis e autorização ambígua
+- Não executar varreduras destrutivas ou externas sem autorização do alvo
 
 ## Critérios de parada
 
 - Relatório de segurança entregue
+- Findings críticos têm blocker, owner e ação de mitigação
 
 ## Escalação
 

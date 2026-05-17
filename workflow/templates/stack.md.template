@@ -28,6 +28,7 @@ Preencher todos os campos antes de `status: defined`. Validar com `scripts/check
 
 - **Framework unitário:**
 - **Framework integração:**
+- **Comando de teste:**
 
 ## Observabilidade
 
@@ -38,11 +39,14 @@ Preencher todos os campos antes de `status: defined`. Validar com `scripts/check
 
 - **Ambiente alvo:**
 - **CI/CD:**
+- **Build/format command:**
+- **SAST/CodeQL:** obrigatório/condicional/não aplicável
 
 ## Padrões
 
 - **DI:**
 - **Configuração (appsettings, Key Vault, etc.):**
+- **Arquitetura:** Domain / Application / Infrastructure / API-Functions-Worker
 
 ## Notas
 

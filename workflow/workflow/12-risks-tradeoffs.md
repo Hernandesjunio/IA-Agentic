@@ -18,7 +18,10 @@
 | Memory desatualizada | Self-consistency obrigatório; `memory-agent` |
 | Drift workflow ↔ alvo | `bootstrap-manifest.md`; versão em `workflow-state.md` |
 | Muitos agentes na fase 1 | Catálogo marca opcionais; Fase 1 só 6 agentes core |
-| Scripts falham em stack não-.NET | `stack.md` documenta comando de teste; scripts adaptáveis |
+| Scripts aprovam sem validar | Fail-closed, skip explícito com evidence e `validate-solution` amplo |
+| Métricas divergentes dos scripts | Templates e coleta usam o mesmo contrato de memory/evidence |
+| Agent safety implícita | Fail-closed, allowlist quando aplicável e audit trail append-only |
+| Scripts falham em stack não-.NET | `stack.md` documenta comandos customizados; scripts adaptáveis por variável |
 
 ## Simplificações aceitas (fase 1)
 

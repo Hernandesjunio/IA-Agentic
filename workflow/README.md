@@ -12,7 +12,7 @@ Repositório **stateless** da esteira agentic para desenvolvimento backend. Não
 2. Inicie a sessão instruindo o **orchestrator-agent** (`agents/orchestrator-agent.md`).
 3. Execute o bootstrap (`prompts/bootstrap-target-project.prompt.md`) para copiar templates → `/<projeto-alvo>/.github/`.
 4. Defina `stack.md` no projeto alvo antes de qualquer etapa além de bootstrap/refino de stack.
-5. Obtenha aprovações em `gates/` (architect + techlead) antes de desenvolvimento.
+5. Complete BMAD, classifique complexidade quando aplicável e obtenha aprovações em `gates/` antes de desenvolvimento.
 
 ## Estrutura
 
@@ -28,6 +28,10 @@ Repositório **stateless** da esteira agentic para desenvolvimento backend. Não
 | `templates/` | Moldes copiados ao projeto alvo no bootstrap |
 | `scripts/` | Scripts de validação (copiados ao alvo) |
 | `copilot/` | Instruções de referência para o repo workflow |
+
+## Catálogo
+
+Obrigatoriedade por núcleo: `workflow/10-document-catalog.md`.
 
 ## Referências
 

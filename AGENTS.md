@@ -20,7 +20,7 @@ Mapa operacional para agentes de IA (Cursor, Copilot, MCP). Este repositório é
 | Caminho | Conteúdo |
 |---------|----------|
 | `workflow/workflow/` | Políticas 00–13 (overview, BMAD, routing, handoff, memory, evidence, validation, gates, catálogo, qualidade, riscos, diagrama) |
-| `workflow/agents/` | Definições de agentes |
+| `workflow/agents/` | Definições de agentes core e especialistas |
 | `workflow/prompts/` | Prompts reutilizáveis |
 | `workflow/skills/` | Skills por domínio técnico |
 | `workflow/instructions/` | Instruções Copilot/IDE por área |
@@ -55,7 +55,7 @@ Mapa de bootstrap: `workflow/templates/bootstrap-manifest.md`.
 | Tech lead | `gates/techlead-approval.md` | `status: APPROVED` |
 | Handoff | memory + self-consistency | último `self-consistency` em `validation-history.md` = `pass` e sem blocker crítico `open` |
 
-Detalhe: `workflow/workflow/00-agentic-workflow-overview.md` · roteamento: `02-agent-routing-policy.md` · diagrama: `13-workflow-diagram.md`.
+Detalhe: `workflow/workflow/00-agentic-workflow-overview.md` · roteamento: `02-agent-routing-policy.md` · catálogo: `10-document-catalog.md` · diagrama: `13-workflow-diagram.md`.
 
 **Proibições:** não gravar estado de entrega neste repo; não implementar sem stack + dupla aprovação; não ignorar `BLOCKED` em gates.
 

@@ -1,0 +1,23 @@
+---
+status: PENDING
+# PENDING | APPROVED | BLOCKED
+updated_at:
+updated_by: architect-agent
+---
+
+# Architect approval gate
+
+## Critérios para APPROVED
+
+- [ ] Plano arquitetural completo em `bmad/architecture-plan-template.md`
+- [ ] Alinhado com `stack.md` (`status: defined`)
+- [ ] Riscos de segurança mitigados ou aceitos pelo usuário
+- [ ] Sem fragilidade crítica não documentada
+
+## Bloqueios (se BLOCKED)
+
+| ID | Descrição | Severidade | Ação para desbloquear |
+|----|-----------|------------|------------------------|
+| | | | |
+
+## Notas

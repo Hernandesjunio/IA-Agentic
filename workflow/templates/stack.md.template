@@ -1,0 +1,49 @@
+---
+status: draft
+# draft | defined — obrigatório defined antes de implementação
+updated_at:
+updated_by:
+---
+
+# Stack — projeto alvo
+
+Preencher todos os campos antes de `status: defined`. Validar com `scripts/check-stack-defined`.
+
+## Runtime
+
+- **Linguagem / versão:**
+- **Framework:**
+
+## Persistência
+
+- **Banco:**
+- **ORM / acesso:**
+
+## Integração
+
+- **APIs externas:**
+- **Mensageria:**
+
+## Testes
+
+- **Framework unitário:**
+- **Framework integração:**
+
+## Observabilidade
+
+- **Logging:**
+- **Métricas / tracing:**
+
+## Deploy
+
+- **Ambiente alvo:**
+- **CI/CD:**
+
+## Padrões
+
+- **DI:**
+- **Configuração (appsettings, Key Vault, etc.):**
+
+## Notas
+
+<!-- Decisões que impactam architect e techlead -->

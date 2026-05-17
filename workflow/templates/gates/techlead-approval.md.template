@@ -1,0 +1,27 @@
+---
+status: PENDING
+# PENDING | APPROVED | BLOCKED
+updated_at:
+updated_by: techlead-agent
+---
+
+# Tech lead approval gate
+
+## Pré-requisito
+
+- `gates/architect-approval.md` → `APPROVED`
+
+## Critérios para APPROVED
+
+- [ ] `bmad/execution-plan-template.md` preenchido
+- [ ] Tarefas atômicas em `memory/task-memory.md`
+- [ ] Testes e observabilidade contemplados no plano
+- [ ] Compatível com `stack.md`
+
+## Bloqueios (se BLOCKED)
+
+| ID | Descrição | Severidade | Ação para desbloquear |
+|----|-----------|------------|------------------------|
+| | | | |
+
+## Notas

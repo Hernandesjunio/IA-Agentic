@@ -1,0 +1,62 @@
+---
+description: Mensagens de commit no formato Conventional Commits ao criar commits
+alwaysApply: true
+---
+
+# Conventional Commits
+
+Quando o usuário pedir para **commitar**, **criar commit**, **fazer commit** ou equivalente, a mensagem **deve** seguir [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Formato
+
+```
+<tipo>(<escopo opcional>): <descrição curta>
+
+[corpo opcional]
+
+[rodapé opcional]
+```
+
+- **tipo** (obrigatório): `feat` | `fix` | `docs` | `style` | `refactor` | `perf` | `test` | `build` | `ci` | `chore` | `revert`
+- **escopo** (opcional): módulo ou área afetada (ex.: `api`, `mcp`, `docs`)
+- **descrição**: imperativo, minúscula, sem ponto final, até ~72 caracteres
+- **corpo**: contexto extra quando a mudança não for óbvia
+- **rodapé**: `BREAKING CHANGE:` ou `Refs #123` quando aplicável
+
+## Escolha do tipo
+
+| Tipo | Use quando |
+|------|------------|
+| `feat` | nova funcionalidade |
+| `fix` | correção de bug |
+| `docs` | só documentação |
+| `style` | formatação, sem mudança de lógica |
+| `refactor` | reestruturação sem feat/fix |
+| `perf` | melhoria de performance |
+| `test` | testes |
+| `build` | build, deps, tooling |
+| `ci` | pipelines, GitHub Actions |
+| `chore` | tarefas gerais (configs, limpeza) |
+| `revert` | desfaz commit anterior |
+
+## Exemplos
+
+```
+feat(mcp): adicionar servidor lotofacil-ia-http
+fix(agent): corrigir timeout no stream de resposta
+docs: atualizar README com setup do projeto
+chore: atualizar dependências do workspace
+```
+
+## Ao executar o commit
+
+1. Analise o diff e escolha **um** tipo principal (não misture vários tipos num commit).
+2. Redija a mensagem em Conventional Commits **antes** de `git commit`.
+3. Use HEREDOC no shell, como nas regras de git do projeto.
+4. Commits com mudança incompatível: tipo com `!` ou rodapé `BREAKING CHANGE:`.
+
+```
+feat(api)!: remover endpoint legado de predição
+```
+
+Não use mensagens genéricas (`update`, `changes`, `fix stuff`, `WIP`).

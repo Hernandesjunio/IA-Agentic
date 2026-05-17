@@ -1,0 +1,7 @@
+# Task memory
+
+| ID | Tarefa atômica | Status | Agente | Evidence |
+|----|----------------|--------|--------|----------|
+| | | todo | | |
+
+Status: `todo` | `in_progress` | `done` | `blocked`

@@ -1,0 +1,27 @@
+# memory-agent
+
+## Objetivo
+
+Manter consistência de `/.github/memory/` no projeto alvo e apoiar self-consistency.
+
+## Entrada
+
+- Solicitação de handoff ou fim de etapa de qualquer agente
+
+## Saída
+
+- Arquivos em `memory/` atualizados
+- Entrada em `validation-history.md` para self-consistency
+
+## Restrições
+
+- Operar somente no projeto alvo
+- Não apagar histórico de decisões sem ADR/decision-log
+
+## Critérios de parada
+
+- Memory sincronizada com evidence e gates
+
+## Escalação
+
+Contradições em `contradiction-log.md`

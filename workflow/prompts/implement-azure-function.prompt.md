@@ -1,0 +1,24 @@
+# implement-azure-function
+
+Implementar Azure Function no projeto alvo.
+
+## Pré-condições
+
+Mesmas de `implement-backend-api.prompt.md` + `stack.md` indica Azure Functions.
+
+## Entrada
+
+- Tarefa atômica ID
+- `instructions/azure-functions.instructions.md`
+
+## Passos
+
+1. Trigger e binding conforme stack (HTTP, Timer, Queue, etc.).
+2. Configuração via `IConfiguration` / Key Vault conforme `stack.md`.
+3. Testes de integração se definidos no execution plan.
+4. Evidence: comandos `func` / `dotnet test` executados.
+
+## Saída
+
+- Function + testes
+- Atualizar `task-memory.md` e evidence

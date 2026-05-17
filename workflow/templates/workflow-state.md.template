@@ -1,0 +1,23 @@
+---
+work_type: feature
+# feature | refactor | bugfix
+phase: bootstrap
+# bootstrap | stack | refine | architect | techlead | develop | review | done
+current_agent: orchestrator
+target_project_path:
+workflow_root_path:
+last_handoff:
+consistency_check: pending
+# pending | pass | fail
+updated_at:
+---
+
+# Workflow state
+
+Estado da sessão no **projeto alvo**. Atualizar a cada handoff.
+
+## Histórico de fases
+
+| Timestamp | Fase | Agente | Notas |
+|-----------|------|--------|-------|
+| | bootstrap | orchestrator | |

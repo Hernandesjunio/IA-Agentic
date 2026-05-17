@@ -17,6 +17,18 @@
 
 Falha de script = bloqueio até correção ou escalação documentada.
 
+## Escopo automatizado dos scripts
+
+- `check-stack-defined`: confirma `stack.md` existente e com `status: defined`.
+- `check-approval-gates`: confirma gates de architect e techlead como `APPROVED`.
+- `check-memory-consistency`: confirma último `self-consistency | pass` e ausência de blockers críticos abertos.
+- `check-evidence-trail`: confirma evidence preenchida, comandos com exit code, source-map verificável e confidence com base registrada.
+- `run-tests`: executa testes da stack configurada; ausência de toolchain obrigatória falha salvo skip explícito com evidence.
+- `check-format`: executa verificação de formatação da stack configurada; ausência de toolchain obrigatória falha salvo skip explícito com evidence.
+- `validate-solution`: orquestra validações essenciais, sem substituir revisão agentica de arquitetura, segurança e qualidade.
+
+Validações semânticas continuam obrigatórias por agente: suficiência de requisitos, aderência de arquitetura, qualidade dos testes, riscos de segurança e coerência de evidence.
+
 ## Validação entre etapas
 
 - Antes de cada handoff, `check-memory-consistency` deve confirmar que o último `self-consistency` em `validation-history.md` é `pass`.

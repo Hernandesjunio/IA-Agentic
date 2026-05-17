@@ -18,6 +18,8 @@ severity: high
 
 ## Evidência / fonte
 
+Referencie memory, gate, requisito, comando, source-map ou decisão do usuário que justifica o bloqueio.
+
 ## Ação necessária
 
 | Responsável | Ação | Prazo |

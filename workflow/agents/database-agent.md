@@ -1,3 +1,8 @@
+---
+name: database-agent
+description: 'Modelo de dados, SQL e revisões de persistência.'
+---
+
 # database-agent
 
 ## Objetivo

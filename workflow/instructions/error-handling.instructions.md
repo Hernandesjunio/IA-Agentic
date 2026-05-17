@@ -1,3 +1,8 @@
+---
+description: 'Tratamento de erros em API, workers e integrações sem vazamento de detalhes.'
+applyTo: '**/*.cs'
+---
+
 # error-handling instructions
 
 ## API

@@ -1,3 +1,8 @@
+---
+description: 'ASP.NET Core APIs, camadas, validação, ProblemDetails e contratos no projeto alvo.'
+applyTo: '**/*.cs, **/*.csproj, **/Program.cs, **/appsettings*.json'
+---
+
 # backend-api instructions
 
 Aplicar no **projeto alvo** após `stack.md` definido.

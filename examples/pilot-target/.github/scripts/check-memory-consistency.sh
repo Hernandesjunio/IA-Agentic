@@ -38,17 +38,46 @@ if [[ -f "$UNRESOLVED" ]]; then
   open_blockers="$(
     awk -F'|' '
       function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+      function lower(s) { return tolower(s) }
+      BEGIN { status_col=0; impacto_col=0; c=0; inv=0 }
+      /^\|/ && lower($0) ~ /status/ && lower($0) ~ /impacto/ {
+        for (i=1; i<=NF; i++) {
+          cell=lower(trim($i))
+          if (cell == "status") status_col=i
+          if (cell == "impacto") impacto_col=i
+        }
+        next
+      }
       /^\|/ {
+        if (!status_col || !impacto_col) next
         if ($0 ~ /^\|[[:space:]-]+\|/) next
         id=trim($2)
-        if (id == "" || tolower(id) == "id") next
-        status=tolower(trim($5))
-        line=tolower($0)
-        if (status ~ /open/ && line !~ /não bloqueia|nao bloqueia|non-blocking|opcional|fase posterior/) c++
+        if (id == "" || lower(id) == "id") next
+        st=lower(trim($(status_col)))
+        im=lower(trim($(impacto_col)))
+        if (st !~ /open/) next
+        if (im == "") {
+          print "Open row with empty Impacto (ID " id ")" > "/dev/stderr"
+          inv=1
+          next
+        }
+        nb=(im ~ /não bloqueante|nao bloqueante|non-blocking|não-bloqueante|opcional|fase posterior/)
+        bl=(im ~ /bloqueante/ && !nb)
+        if (nb) next
+        if (bl) { c++; next }
+        print "Unknown Impacto for open row (ID " id "): " im > "/dev/stderr"
+        inv=1
       }
-      END { print c+0 }
+      END {
+        if (status_col == 0 || impacto_col == 0) {
+          print "unresolved-questions.md must define Status and Impacto columns in header" > "/dev/stderr"
+          exit 2
+        }
+        if (inv) exit 2
+        print c+0
+      }
     ' "$UNRESOLVED"
-  )"
+  )" || exit 1
 fi
 
 if [[ "$open_blockers" -gt 0 ]]; then

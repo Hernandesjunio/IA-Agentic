@@ -1,3 +1,8 @@
+---
+description: 'Testes automatizados .NET conforme stack (xUnit, NUnit, MSTest).'
+applyTo: '**/*Tests/**/*.cs, **/*.csproj, **/*Test*.cs'
+---
+
 # testing instructions
 
 ## Framework

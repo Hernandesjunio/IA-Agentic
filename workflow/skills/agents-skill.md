@@ -33,6 +33,22 @@ Use esta skill quando houver mudança em:
 - handoff
 - estrutura de pastas
 
+## Entradas
+
+- Diff real ou lista de arquivos alterados no workflow; `AGENTS.md` atual.
+
+## Saídas
+
+- Patch mínimo ao `AGENTS.md` e relatório de manutenção quando aplicável.
+
+## Evidence esperada
+
+- Referências aos paths alterados; sem afirmação sem fonte no repositório.
+
+## Critério de parada
+
+- Contradição com ADR ou ausência de arquivo referenciado → declarar blocker antes de publicar mudança.
+
 ## Fontes de verdade
 
 Antes de alterar, valide contra:

@@ -93,29 +93,67 @@ if [[ -f "$source_map" ]] && has_populated_table_row "$source_map"; then
 fi
 
 confidence="$EVIDENCE/confidence-score-template.md"
+history="$MEMORY/validation-history.md"
+[[ -f "$history" ]] || history="/dev/null"
 if [[ -f "$confidence" ]] && has_populated_table_row "$confidence"; then
-  awk -F'|' '
+  awk -v histfile="$history" -F'|' '
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function lower(s) { return tolower(s) }
+    function load_hist(    line,l) {
+      while ((getline line < histfile) > 0) {
+        l=lower(line)
+        if (line ~ /^\|/ && line !~ /^\|[[:space:]-]+\|/ && l ~ /user-validation/ && l ~ /\|[[:space:]]*pass[[:space:]]*\|/)
+          ok[++nok]=line
+      }
+      close(histfile)
+    }
+    function ref_ok(ref,   i) {
+      if (ref == "") return 0
+      for (i=1; i<=nok; i++) if (index(ok[i], ref) > 0) return 1
+      return 0
+    }
+    BEGIN { load_hist() }
+    /^\|/ && lower($0) ~ /afirma/ && lower($0) ~ /score/ {
+      af=sc=ba=vr=0
+      for (i=2; i<=NF; i++) {
+        c=lower(trim($i))
+        if (c ~ /^afirma/) af=i
+        if (c ~ /^score/) sc=i
+        if (c ~ /^base/) ba=i
+        if (c ~ /validation ref/) vr=i
+      }
+      next
+    }
     /^\|/ && $0 !~ /^\|[[:space:]-]+\|/ {
-      claim=$2; score=$3; base=$4
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", claim)
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", score)
-      gsub(/^[[:space:]]+|[[:space:]]+$/, "", base)
-      if (claim == "Afirmação" || claim == "") next
+      if (!af || !sc || !ba) next
+      claim=trim($(af)); score=trim($(sc)); base=trim($(ba))
+      vref=vr ? trim($(vr)) : ""
+      if (claim == "" || lower(claim) ~ /^afirma/) next
       if (score !~ /^(0(\.[0-9]+)?|1(\.0+)?)$/ || base == "") {
         print "Confidence evidence must include score 0-1 and base evidence: " $0 > "/dev/stderr"
         bad=1
+        next
       }
-      if (score + 0 < 0.7) low=1
+      s=score + 0
+      if (s < 0.7) {
+        if (!vr) {
+          print "Confidence score below 0.7 requires a Validation ref column in the confidence table" > "/dev/stderr"
+          bad=1
+          next
+        }
+        if (vref == "") {
+          print "Confidence score below 0.7 requires Validation ref (timestamp or id from user-validation | pass) for claim: " claim > "/dev/stderr"
+          bad=1
+          next
+        }
+        if (!ref_ok(vref)) {
+          print "Validation ref \"" vref "\" does not match a user-validation | pass row for claim: " claim > "/dev/stderr"
+          bad=1
+        }
+      }
     }
-    END {
-      if (bad) exit 2
-      if (low) exit 3
-    }
-  ' "$confidence" || {
-    code=$?
-    [[ "$code" -eq 3 ]] && fail "Confidence score below 0.7 requires user-validation in validation-history.md"
-    exit "$code"
-  }
+    END { exit bad ? 1 : 0 }
+  ' "$confidence" || exit 1
 fi
 
 if [[ -f "$MEMORY/unresolved-questions.md" ]] && grep -Eiq '\|[^|]+\|[^|]+\|[^|]+\|[^|]*open' "$MEMORY/unresolved-questions.md"; then

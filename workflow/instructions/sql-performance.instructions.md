@@ -1,3 +1,8 @@
+---
+description: 'SQL Server: consultas, índices, planos de execução e migrations.'
+applyTo: '**/*.sql, **/*Migration*.cs, **/*.cs'
+---
+
 # sql-performance instructions
 
 ## Queries

@@ -30,7 +30,7 @@ Mapa operacional para agentes de IA (Cursor, Copilot, MCP). Este repositório é
 | `docs/` | REQUIREMENTS, Prompt, fases de implementação |
 | `.cursor/rules/` | Regras do IDE (ex.: conventional commits) |
 
-**Estado operacional (projeto alvo):** `/.github/stack.md`, `workflow-state.md`, `gates/`, `memory/`, `bmad/`, `evidence/`, `adr/`, `scripts/`, `prompts/`, `instructions/`.
+**Estado operacional (projeto alvo):** `/.github/stack.md`, `workflow-state.md`, `gates/`, `memory/`, `bmad/`, `evidence/`, `adr/`, `scripts/`, `prompts/`, `instructions/`, `skills/`.
 
 Mapa de bootstrap: `workflow/templates/bootstrap-manifest.md`.
 

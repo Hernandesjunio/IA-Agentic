@@ -1,3 +1,8 @@
+---
+description: 'Configuração tipada, hierarquia appsettings e feature flags documentadas.'
+applyTo: '**/*.cs, **/appsettings*.json, **/*.json'
+---
+
 # configuration instructions
 
 - Hierarquia: appsettings → ambiente → variáveis → Key Vault.

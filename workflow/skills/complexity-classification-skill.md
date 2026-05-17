@@ -1,6 +1,19 @@
+---
+name: complexity-classification
+description: 'Classificar complexidade 1–10 com rubrica, técnica CoVe/spike e registro no plano.'
+---
+
 # complexity-classification skill
 
 Domínio: classificação objetiva de complexidade para entregas backend C#/.NET.
+
+## Entradas
+
+- Demanda do usuário, BMAD parcial, `stack.md` e riscos conhecidos.
+
+## Saídas
+
+- Registro no execution plan ou evidence com nota, faixa, técnica e confidence.
 
 ## Quando usar
 
@@ -65,6 +78,10 @@ Registrar no execution plan ou evidence correspondente:
 - `4-6`: decomposição normal com CoVe leve: requisitos, premissas, aceite, testes e evidence.
 - `7-8`: comparar alternativas, registrar decisão e fazer self-consistency por marco relevante.
 - `9-10`: bloquear para refinamento, spike técnico ou decisão arquitetural antes de implementar.
+
+## Evidence esperada
+
+- Trecho do execution plan ou evidence com a tabela de classificação preenchida.
 
 ## Critério de parada
 

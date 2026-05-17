@@ -1,3 +1,8 @@
+---
+description: 'Logging estruturado, métricas, tracing e correlation id.'
+applyTo: '**/*.cs'
+---
+
 # logging-observability instructions
 
 ## Logging

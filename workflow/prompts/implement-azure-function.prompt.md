@@ -9,7 +9,7 @@ Mesmas de `implement-backend-api.prompt.md` + `stack.md` indica Azure Functions.
 ## Entrada
 
 - Tarefa atômica ID
-- `instructions/azure-functions.instructions.md`
+- `instructions/azure-functions.instructions.md` + `skills/azure-function-skill.md`
 
 ## Passos
 

@@ -1,3 +1,8 @@
+---
+description: 'Azure Functions: runtime isolado ou in-process, triggers, idempotência e configuração.'
+applyTo: '**/*.cs, **/host.json, **/local.settings.json, **/*.csproj'
+---
+
 # azure-functions instructions
 
 ## Runtime

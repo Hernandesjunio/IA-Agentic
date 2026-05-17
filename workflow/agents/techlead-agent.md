@@ -1,3 +1,8 @@
+---
+name: techlead-agent
+description: 'Plano de execução, decomposição técnica e gate de tech lead.'
+---
+
 # techlead-agent
 
 ## Objetivo

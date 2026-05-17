@@ -1,3 +1,8 @@
+---
+name: test-agent
+description: 'Estratégia e qualidade de testes automatizados.'
+---
+
 # test-agent
 
 ## Objetivo

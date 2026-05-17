@@ -40,21 +40,47 @@ if ($lastResult -ne "pass") {
 
 $openBlockers = 0
 if (Test-Path $unresolved) {
-    foreach ($line in Get-Content $unresolved) {
-        if ($line -notmatch '^\|') { continue }
-        if ($line -match '^\|[\s-]+\|') { continue }
-
-        $cells = $line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }
-        if ($cells.Count -lt 4) { continue }
-        if ($cells[0].ToLowerInvariant() -eq "id") { continue }
-
-        $status = $cells[3].ToLowerInvariant()
-        $raw = $line.ToLowerInvariant()
-        $isNonBlocking = $raw -match 'não bloqueia|nao bloqueia|non-blocking|opcional|fase posterior'
-        if ($status -match 'open' -and -not $isNonBlocking) {
-            $openBlockers++
+    $lines = Get-Content $unresolved
+    $statusIdx = -1
+    $impactoIdx = -1
+    foreach ($line in $lines) {
+        if ($line -notmatch '^\|' -or $line -match '^\|[\s-]+\|') { continue }
+        if ($line -match '(?i)Impacto' -and $line -match '(?i)Status' -and $line -match '(?i)ID') {
+            $hdr = $line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }
+            for ($i = 0; $i -lt $hdr.Count; $i++) {
+                $h = $hdr[$i].ToLowerInvariant()
+                if ($h -eq 'status') { $statusIdx = $i }
+                if ($h -eq 'impacto') { $impactoIdx = $i }
+            }
+            break
         }
     }
+    if ($statusIdx -lt 0 -or $impactoIdx -lt 0) {
+        Write-Error "unresolved-questions.md must define Status and Impacto columns in header"
+        exit 2
+    }
+    $invalid = $false
+    foreach ($line in $lines) {
+        if ($line -notmatch '^\|' -or $line -match '^\|[\s-]+\|') { continue }
+        $cells = $line.Trim('|').Split('|') | ForEach-Object { $_.Trim() }
+        if ($cells.Count -le [Math]::Max($statusIdx, $impactoIdx)) { continue }
+        if ($cells[0].ToLowerInvariant() -eq 'id') { continue }
+        $status = $cells[$statusIdx].ToLowerInvariant()
+        $impacto = $cells[$impactoIdx].ToLowerInvariant()
+        if ($status -notmatch 'open') { continue }
+        if ([string]::IsNullOrWhiteSpace($impacto)) {
+            Write-Error "Open row with empty Impacto (ID $($cells[0]))"
+            $invalid = $true
+            continue
+        }
+        $isNb = $impacto -match 'não bloqueante|nao bloqueante|non-blocking|não-bloqueante|opcional|fase posterior'
+        $isBl = ($impacto -match 'bloqueante') -and -not $isNb
+        if ($isNb) { continue }
+        if ($isBl) { $openBlockers++; continue }
+        Write-Error "Unknown Impacto for open row (ID $($cells[0])): $impacto"
+        $invalid = $true
+    }
+    if ($invalid) { exit 2 }
 }
 
 if ($openBlockers -gt 0) {

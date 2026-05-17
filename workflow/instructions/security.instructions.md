@@ -1,3 +1,8 @@
+---
+description: 'Segurança de API, auth, dados sensíveis e práticas OWASP no backend e CI.'
+applyTo: '**/*.cs, **/*.csproj, **/.github/workflows/*.yml'
+---
+
 # security instructions
 
 ## OWASP API

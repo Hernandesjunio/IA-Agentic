@@ -7,8 +7,10 @@ current_agent: orchestrator
 target_project_path:
 workflow_root_path:
 last_handoff:
-last_self_consistency: pending
-# pending | validation-history.md latest self-consistency pass/fail
+last_self_consistency_ref: ''
+# ex.: memory/validation-history.md#2026-05-17T12:00:00Z
+last_self_consistency_result: pending
+# pass | fail | pending — espelhar último self-consistency em validation-history.md quando aplicável
 updated_at:
 ---
 

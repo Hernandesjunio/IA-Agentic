@@ -1,3 +1,8 @@
+---
+name: devops-agent
+description: 'CI/CD, infraestrutura e automação de pipeline.'
+---
+
 # devops-agent
 
 ## Objetivo

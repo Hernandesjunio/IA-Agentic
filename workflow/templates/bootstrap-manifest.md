@@ -17,8 +17,9 @@ Copiar do repositório workflow para o **projeto alvo** (não sobrescrever arqui
 | `templates/metrics/workflow-metrics-report.md.template` | `.github/metrics/workflow-metrics-report.md` |
 | `scripts/*` | `.github/scripts/*` |
 | `instructions/*.instructions.md` | `.github/instructions/*` |
+| `skills/*.md` | `.github/skills/*` |
 | `prompts/*.prompt.md` | `.github/prompts/*` |
 | `copilot/copilot-instructions.md` | Referência no repo workflow apenas |
 | `templates/target-copilot-instructions.md.template` | `.github/copilot-instructions.md` |
 
-Criar pastas vazias se não existirem: `.github/bmad`, `.github/evidence`, `.github/adr`, `.github/diagrams`, `.github/gates`, `.github/memory`, `.github/metrics`, `.github/scripts`, `.github/instructions`, `.github/prompts`.
+Criar pastas vazias se não existirem: `.github/bmad`, `.github/evidence`, `.github/adr`, `.github/diagrams`, `.github/gates`, `.github/memory`, `.github/metrics`, `.github/scripts`, `.github/instructions`, `.github/skills`, `.github/prompts`.

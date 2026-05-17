@@ -1,3 +1,8 @@
+---
+name: memory-agent
+description: 'Atualização consistente de memory, validation-history e handoff.'
+---
+
 # memory-agent
 
 ## Objetivo

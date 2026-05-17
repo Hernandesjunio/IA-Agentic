@@ -24,5 +24,5 @@ Adicionar uma linha em `validation-history.md` no formato canônico:
 ## Regra
 
 - `fail` → não fazer handoff; corrigir memory, declarar blocker ou escalar
-- `pass` → atualizar `workflow-state.md` com próximo agente
+- `pass` → atualizar `workflow-state.md` com próximo agente, `last_self_consistency_ref` (âncora em `validation-history.md`) e `last_self_consistency_result`
 - Requisito ambíguo sem critério de aceite testável → `fail` e blocker

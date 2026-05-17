@@ -1,3 +1,8 @@
+---
+description: 'Workers .NET e hosted services: host, cancelamento, mensageria e health.'
+applyTo: '**/*.cs, **/*.csproj'
+---
+
 # workers instructions
 
 ## Host

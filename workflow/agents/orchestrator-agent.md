@@ -1,3 +1,8 @@
+---
+name: orchestrator-agent
+description: 'Classificar feature/refactor/bugfix, bootstrap no alvo, validar gates e rotear o próximo agente.'
+---
+
 # orchestrator-agent
 
 ## Objetivo

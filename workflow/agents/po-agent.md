@@ -1,3 +1,8 @@
+---
+name: po-agent
+description: 'Negócio, product owner e business brief no ciclo BMAD.'
+---
+
 # po-agent
 
 ## Objetivo

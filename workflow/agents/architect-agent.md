@@ -1,3 +1,8 @@
+---
+name: architect-agent
+description: 'Plano arquitetural, ADRs e gate de arquitetura.'
+---
+
 # architect-agent
 
 ## Objetivo

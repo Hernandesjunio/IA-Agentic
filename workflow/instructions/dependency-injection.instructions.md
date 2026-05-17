@@ -1,3 +1,8 @@
+---
+description: 'Injeção de dependências, lifetimes e interfaces para testabilidade.'
+applyTo: '**/*.cs'
+---
+
 # dependency-injection instructions
 
 - Registrar serviços por assembly/module; evitar service locator.

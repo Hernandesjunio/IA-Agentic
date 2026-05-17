@@ -1,3 +1,8 @@
+---
+name: security-agent
+description: 'Segurança, threat modeling leve e conformidade.'
+---
+
 # security-agent
 
 ## Objetivo

@@ -1,3 +1,8 @@
+---
+name: reviewer-agent
+description: 'Revisão de código, PR e aderência ao escopo em task-memory.'
+---
+
 # reviewer-agent
 
 ## Objetivo

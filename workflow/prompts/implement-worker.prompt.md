@@ -9,7 +9,7 @@ Mesmas de `implement-backend-api.prompt.md`.
 ## Entrada
 
 - Tarefa atômica ID
-- `instructions/workers.instructions.md`
+- `instructions/workers.instructions.md` + `skills/worker-skill.md`
 
 ## Passos
 

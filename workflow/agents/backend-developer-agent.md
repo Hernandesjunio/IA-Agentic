@@ -1,3 +1,8 @@
+---
+name: backend-developer-agent
+description: 'Implementação backend (.NET) após gates APPROVED e stack definida.'
+---
+
 # backend-developer-agent
 
 ## Objetivo

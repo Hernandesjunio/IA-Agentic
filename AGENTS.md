@@ -42,6 +42,7 @@ Mapa de bootstrap: `workflow/templates/bootstrap-manifest.md`.
 
 1. Abrir workspace com este repo + **projeto alvo**.
 2. Iniciar pelo **orchestrator** — classificar `feature` | `refactor` | `bugfix`.
+   - Quando a demanda for **ampla**, **ambígua** ou **multi-etapa**, classificar complexidade com `workflow/skills/complexity-classification-skill.md` (para decidir se precisa de spike/ADR/especialistas).
 3. **Bootstrap** se `/.github/` incompleto: `workflow/prompts/bootstrap-target-project.prompt.md`.
 4. Definir `/.github/stack.md` com `status: defined` antes de implementar.
 5. **BMAD** no alvo (sequência): business brief → model analysis → architecture plan → decision log → execution plan. Ver `workflow/workflow/01-bmad-lifecycle.md` e `workflow/prompts/create-bmad-plan.prompt.md`.
@@ -62,6 +63,15 @@ Detalhe: `workflow/workflow/00-agentic-workflow-overview.md` · roteamento: `02-
 **Proibições:** não gravar estado de entrega neste repo; não implementar sem stack + dupla aprovação; não ignorar `BLOCKED` em gates.
 
 **Piloto:** `examples/pilot-target/` — API implementada, 8 testes OK, fase `review` · exercícios `workflow/exercises/fase03-*` … `fase05-*`
+
+## Saída esperada (definition of done)
+
+Ao concluir uma etapa e antes do handoff, o projeto alvo deve ter (quando aplicável à fase):
+
+- Artefatos BMAD/gates/stack atualizados e coerentes
+- Memory e evidence atualizados (com `self-consistency` registrado e `pass` quando permitido avançar)
+- `workflow-state.md` atualizado com fase, próximo agente e referência do último self-consistency
+- Código/testes atualizados **somente quando** os gates permitirem implementação
 
 ---
 
@@ -150,6 +160,11 @@ No projeto alvo: cópia em `/.github/instructions/` após bootstrap.
 
 Arquivos: `memory.md`, `decision-memory.md`, `task-memory.md`, `project-facts.md`, `unresolved-questions.md`, `validation-history.md`, `contradiction-log.md`.
 
+Regras práticas:
+
+- **Fatos que impactam implementação** devem ir em `project-facts.md` com **Fonte** (evidence/código/docs/usuário); `memory.md` é contexto operacional resumido.
+- **Conflito entre fontes**: registrar em `contradiction-log.md`, declarar blocker em `unresolved-questions.md` e não fazer handoff enquanto o último `self-consistency` não estiver `pass`.
+
 ---
 
 ## Handoff Policy
@@ -187,6 +202,10 @@ Executar no **projeto alvo** (`/.github/scripts/`, cópia de `workflow/scripts/`
 | `collect-workflow-metrics` | Relatório experimentos A–E (Fase 11) |
 
 Política completa: `workflow/workflow/06-validation-policy.md`. Experimentos: `workflow/experiments/`. Versões `.sh` e `.ps1` disponíveis.
+
+Regra prática:
+
+- Preferir scripts do projeto alvo para validações e rotinas repetíveis; se usar comando ad-hoc, registrar comando e resultado em `/.github/evidence/`.
 
 ---
 

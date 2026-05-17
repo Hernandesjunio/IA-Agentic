@@ -108,5 +108,6 @@ Registrar resultado em `evidence/validation-report-template.md`.
 
 - Todos os agentes core exercitados com handoff documentado.
 - Gates architect/techlead com status explícito.
-- `consistency-check: pass` em `workflow-state.md`.
+- Última linha `self-consistency | pass` em `memory/validation-history.md`.
+- Nenhum blocker crítico `open` em `memory/unresolved-questions.md`.
 - Evidence trail com fontes e comandos (se developer executado).

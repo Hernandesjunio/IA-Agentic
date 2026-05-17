@@ -23,3 +23,7 @@ Este repositório workflow contém apenas `templates/memory/*.md.template`.
 - Não inferir fatos sem evidence ou confirmação do usuário.
 - Atualizar antes de cada handoff.
 - Em contradição: registrar em `contradiction-log.md` e escalar.
+- `validation-history.md` é append-only e usa tabela canônica `self-consistency | pass/fail`.
+- O último `self-consistency` deve ser `pass` para handoff.
+- `unresolved-questions.md` deve distinguir impacto `bloqueante` e `não bloqueante`.
+- Blocker `open` com impacto `bloqueante` impede avanço de etapa.

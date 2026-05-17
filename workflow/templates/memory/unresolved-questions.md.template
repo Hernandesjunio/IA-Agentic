@@ -1,5 +1,11 @@
 # Unresolved questions / blockers
 
-| ID | Pergunta / bloqueio | Responsável | Status |
-|----|---------------------|-------------|--------|
-| | | | open |
+| ID | Pergunta / bloqueio | Responsável | Status | Impacto | Ação necessária | Evidence |
+|----|---------------------|-------------|--------|---------|-----------------|----------|
+| | | | open | bloqueante/não bloqueante | | |
+
+## Regras
+
+- `Impacto = bloqueante` impede handoff e aprovação de gate enquanto `Status = open`.
+- Dúvida de requisito sem critério de aceite testável deve ser registrada como bloqueante.
+- Itens não bloqueantes devem explicar por que não impedem a próxima etapa.

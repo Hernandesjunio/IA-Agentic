@@ -21,6 +21,7 @@ Arquivo: `/<alvo>/.github/gates/architect-approval.md`
 ### Bloqueios não tolerados (exemplos)
 
 - Requisito de segurança indefinido ou violado
+- Requisito funcional sem critério de aceite testável
 - Fragilidade arquitetural crítica sem mitigação
 - Dependência externa não validada
 - Incompatibilidade com `stack.md`
@@ -37,6 +38,7 @@ Mesma semântica `APPROVED` | `BLOCKED`.
 - Débito técnico crítico ignorado
 - Testabilidade ou observabilidade ausentes no plano
 - Tarefas atômicas não decompostas para escopo da entrega
+- Dúvida bloqueante em `unresolved-questions.md` sem ação de desbloqueio
 
 ## Desenvolvimento
 
@@ -45,6 +47,8 @@ Mesma semântica `APPROVED` | `BLOCKED`.
 1. `stack.md` → `defined`
 2. `architect-approval.md` → `APPROVED`
 3. `techlead-approval.md` → `APPROVED`
+4. último `self-consistency` → `pass`
+5. nenhum blocker crítico `open`
 
 ## Scripts
 

@@ -1,5 +1,19 @@
 # Validation history
 
+Histórico append-only de validações. O último registro `self-consistency` deve ser `pass` para permitir handoff.
+
 | Timestamp | Tipo | Resultado | Agente | Notas |
 |-----------|------|-----------|--------|-------|
 | | self-consistency | pass/fail | | |
+
+## Tipos esperados
+
+- `self-consistency` — validação obrigatória antes de handoff.
+- `user-validation` — confirmação explícita do usuário para requisito, risco ou confidence baixo.
+- `evidence-validation` — validação de comandos, fontes ou artefatos.
+
+## Regras
+
+- Não apagar histórico.
+- Registrar `fail` quando houver requisito ambíguo, blocker crítico aberto ou contradição sem resolução.
+- O handoff só pode avançar quando o último `self-consistency` estiver `pass`.

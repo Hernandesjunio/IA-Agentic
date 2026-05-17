@@ -20,7 +20,7 @@ Toda sessão começa no **orchestrator-agent**, que:
 | Stack | `stack.md` | `status: defined` |
 | Arquitetura | `gates/architect-approval.md` | `status: APPROVED` |
 | Tech lead | `gates/techlead-approval.md` | `status: APPROVED` |
-| Handoff | memory + self-consistency | `consistency-check: pass` |
+| Handoff | memory + self-consistency | último `self-consistency` em `validation-history.md` = `pass` e sem blocker crítico `open` |
 
 ## Roteamento
 
@@ -42,3 +42,4 @@ Antes de cada handoff: atualizar `memory/` no projeto alvo e executar `self-cons
 - Não gravar estado de entrega neste repositório workflow.
 - Não iniciar desenvolvimento sem stack definida e dupla aprovação (architect + techlead).
 - Não ignorar `BLOCKED` em gates — retornar ao refinamento.
+- Não avançar etapa com requisito ambíguo sem critério de aceite testável.

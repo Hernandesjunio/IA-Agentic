@@ -55,7 +55,7 @@
 | Arquitetura | `bmad/architecture-plan-template.md`, gate architect |
 | Plano técnico | `bmad/execution-plan-template.md`, `memory/task-memory.md`, gate techlead |
 | Implementação | `evidence/evidence-trail-template.md`, command reports |
-| Handoff | Atualização memory + `consistency-check: pass` |
+| Handoff | Atualização memory + último `self-consistency | pass` em `validation-history.md` |
 
 ### Opcionais no alvo
 

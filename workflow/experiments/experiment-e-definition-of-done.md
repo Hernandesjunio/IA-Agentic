@@ -11,7 +11,7 @@ Uma entrega só está completa quando gates, tarefas, evidence e handoff final e
 3. [ ] `gates/techlead-approval.md` → `APPROVED`
 4. [ ] Tarefas atômicas relevantes em `done` em `task-memory.md`
 5. [ ] Evidence trail com build/test/review
-6. [ ] Último handoff com `consistency-check: pass`
+6. [ ] Último handoff com `self-consistency | pass` em `validation-history.md`
 7. [ ] Sem bloqueios críticos `open` em `unresolved-questions.md`
 
 ## Resultado

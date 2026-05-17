@@ -16,3 +16,9 @@
 - `validate-solution`, `run-tests`, `check-format`
 
 Falha de script = bloqueio até correção ou escalação documentada.
+
+## Validação entre etapas
+
+- Antes de cada handoff, `check-memory-consistency` deve confirmar que o último `self-consistency` em `validation-history.md` é `pass`.
+- A mesma validação deve falhar quando houver blocker crítico `open` em `unresolved-questions.md`.
+- Requisito mal refinado sem critério de aceite testável deve ser tratado como blocker, não como premissa implícita.

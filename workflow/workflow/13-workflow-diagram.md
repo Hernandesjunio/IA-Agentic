@@ -27,11 +27,14 @@ flowchart TD
   TLdirect --> GateT
   TL --> GateT{techlead APPROVED?}
   GateT -->|BLOCKED| Refine
-  GateT -->|APPROVED| MemUpdate[memory-agent: atualizar memory]
+  GateT -->|APPROVED| ReqCheck{requisitos claros e sem blocker crítico?}
+  ReqCheck -->|não| Refine
+  ReqCheck -->|sim| MemUpdate[memory-agent: atualizar memory]
   MemUpdate --> SelfCheck[self-consistency-check]
   SelfCheck -->|fail| Escalate[Escalar / corrigir]
   Escalate --> MemUpdate
-  SelfCheck -->|pass| Dev[backend-developer-agent]
+  SelfCheck -->|pass| Handoff[handoff: validation-history pass]
+  Handoff --> Dev[backend-developer-agent]
   Dev --> Valid[Scripts: test / format / validate]
   Valid --> Review[reviewer-agent opcional]
   Review --> Done([Entrega / memory final])
@@ -39,6 +42,6 @@ flowchart TD
 
 ## Legenda
 
-- **Hard stop:** stack não `defined`; gate `BLOCKED`; self-consistency `fail`
-- **Handoff:** sempre após memory + self-consistency `pass`
+- **Hard stop:** stack não `defined`; gate `BLOCKED`; requisito ambíguo bloqueante; self-consistency `fail`
+- **Handoff:** sempre após memory + último `self-consistency` em `validation-history.md` = `pass`
 - **Projeto alvo:** todos os artefatos de estado em `/.github/`

@@ -53,7 +53,7 @@ Mapa de bootstrap: `workflow/templates/bootstrap-manifest.md`.
 | Stack | `stack.md` | `status: defined` |
 | Arquitetura | `gates/architect-approval.md` | `status: APPROVED` |
 | Tech lead | `gates/techlead-approval.md` | `status: APPROVED` |
-| Handoff | memory + self-consistency | `consistency-check: pass` |
+| Handoff | memory + self-consistency | último `self-consistency` em `validation-history.md` = `pass` e sem blocker crítico `open` |
 
 Detalhe: `workflow/workflow/00-agentic-workflow-overview.md` · roteamento: `02-agent-routing-policy.md` · diagrama: `13-workflow-diagram.md`.
 
@@ -153,8 +153,8 @@ Arquivos: `memory.md`, `decision-memory.md`, `task-memory.md`, `project-facts.md
 
 - **Política:** `workflow/workflow/03-handoff-protocol.md`
 - **Antes do handoff:** memory → evidence (se aplicável) → `self-consistency-check.prompt.md` → `workflow-state.md`
-- **Critério:** `validation-history.md` com `consistency-check: pass`
-- **Parar se:** gate insatisfeito, `BLOCKED`, self-consistency `fail`
+- **Critério:** último `self-consistency` em `validation-history.md` com `pass`
+- **Parar se:** gate insatisfeito, `BLOCKED`, self-consistency `fail`, requisito ambíguo ou blocker crítico `open`
 
 ---
 

@@ -21,11 +21,13 @@ Entrada única da esteira: classificar trabalho, bootstrap no projeto alvo, vali
 - Não implementar código da aplicação
 - Não pular bootstrap em projeto alvo novo
 - Não rotear para `backend-developer-agent` sem gates satisfeitos
+- Usar `complexity-classification-skill.md` quando a demanda for ampla, ambígua ou multi-etapa
 
 ## Critérios de parada
 
 - Aguardar usuário definir/validar `stack.md` se `draft`
 - Parar em gate `BLOCKED` até refinamento
+- Parar se a complexidade inicial indicar `9-10` sem refinamento, spike ou decisão arquitetural
 
 ## Escalação
 
@@ -34,9 +36,10 @@ Contradições, falha de scripts de validação, ambiguidade de intenção.
 ## Fluxo
 
 1. Identificar tipo: `feature` | `refactor` | `bugfix`
-2. Executar `bootstrap-target-project.prompt.md` se `.github/` incompleto
-3. Validar `stack.md` e gates via scripts
-4. Rotear conforme `02-agent-routing-policy.md`
+2. Classificar complexidade inicial quando houver ambiguidade, múltiplas áreas ou risco
+3. Executar `bootstrap-target-project.prompt.md` se `.github/` incompleto
+4. Validar `stack.md` e gates via scripts
+5. Rotear conforme `02-agent-routing-policy.md`
 
 ## Referências
 
@@ -44,3 +47,4 @@ Contradições, falha de scripts de validação, ambiguidade de intenção.
 - `workflow/workflow/02-agent-routing-policy.md`
 - `workflow/workflow/09-approval-gates-policy.md`
 - `workflow/templates/bootstrap-manifest.md`
+- `workflow/skills/complexity-classification-skill.md`

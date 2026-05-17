@@ -88,6 +88,7 @@ Roteamento e pré-condições: `workflow/workflow/02-agent-routing-policy.md`. �
 | Skill | Arquivo |
 |-------|---------|
 | maintain AGENTS.md | `workflow/skills/agents-skill.md` |
+| complexity classification | `workflow/skills/complexity-classification-skill.md` |
 | backend API | `workflow/skills/backend-api-skill.md` |
 | Azure Functions | `workflow/skills/azure-function-skill.md` |
 | workers | `workflow/skills/worker-skill.md` |

@@ -11,6 +11,7 @@ Execute **antes de cada handoff** no projeto alvo.
 5. `unresolved-questions.md` — sem bloqueios críticos `open`
 6. Requisitos — critérios de aceite, premissas e dúvidas estão explícitos
 7. Próximo agente — recebe contexto suficiente para continuar sem inferir
+8. Complexidade — nota, técnica, confidence e blockers estão registrados quando aplicável
 
 ## Saída
 

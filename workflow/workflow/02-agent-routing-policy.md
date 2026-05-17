@@ -12,6 +12,8 @@
 | `refactor` | Eficiência/estrutura | Architect ou Tech Lead → Developer |
 | `bugfix` | Correção | Tech Lead ou Developer (se gates já aprovados) |
 
+Demandas amplas, ambíguas ou multi-etapa devem passar pela `complexity-classification-skill.md` antes da rota final.
+
 ## Pré-condições por agente
 
 | Agente | Pré-condições |
@@ -29,6 +31,7 @@
 - Refinar história de negócio → `po-agent`
 - Só estruturar arquitetura → `architect-agent` (após stack)
 - Só plano técnico → `techlead-agent` (após stack; architect conforme política)
+- Complexidade `7-10` → `architect-agent` revisa alternativas/ADR antes de techlead aprovar
 
 ## Bloqueio
 

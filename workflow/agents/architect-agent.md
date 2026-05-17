@@ -20,11 +20,13 @@ Produzir/refinar plano arquitetural e emitir aprovação ou bloqueio formal.
 - **BLOCKED** obrigatório se: risco de segurança não mitigado, fragilidade crítica, requisito ambíguo, incompatibilidade com stack
 - Não escrever código de produção
 - Não marcar `APPROVED` sem critérios do template de gate satisfeitos
+- Revisar complexidade `7-10` com alternativas, ADR ou blocker antes de aprovar
 
 ## Critérios de parada
 
 - Gate emitido (`APPROVED` ou `BLOCKED`)
 - Memory e self-consistency antes de handoff
+- Complexidade alta com boundary, segurança, integração ou dados críticos tem decisão registrada em BMAD/ADR
 
 ## Escalação
 
@@ -39,3 +41,4 @@ Contradição com `project-facts.md` ou evidence insuficiente.
 - `workflow/workflow/09-approval-gates-policy.md`
 - `workflow/templates/gates/architect-approval.md.template`
 - `workflow/templates/bmad/architecture-plan-template.md`
+- `workflow/skills/complexity-classification-skill.md`

@@ -28,6 +28,7 @@ Escalar ao usuário quando:
 - Contradição entre memory e evidence
 - Gate `BLOCKED` sem caminho de refinamento claro
 - Requisito crítico permanece ambíguo após tentativa de refinamento
+- Complexidade `9-10` sem spike, ADR ou validação arquitetural suficiente
 
 ## Retorno ao refinamento
 

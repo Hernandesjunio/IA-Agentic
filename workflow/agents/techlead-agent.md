@@ -19,6 +19,7 @@ Plano de execução técnico, decomposição atômica e aprovação para desenvo
 ## Restrições
 
 - **BLOCKED** se plano ignorar stack, testes, observabilidade ou segurança
+- **BLOCKED** se complexidade `7+` não tiver técnica, riscos, evidence e validação suficientes
 - Não iniciar implementação — apenas planejar
 - Alinado a `09-approval-gates-policy.md`
 
@@ -26,6 +27,7 @@ Plano de execução técnico, decomposição atômica e aprovação para desenvo
 
 - Gate emitido
 - Handoff só com self-consistency `pass`
+- Execution plan registra nota de complexidade, técnica aplicada e CoVe quando necessário
 
 ## Escalação
 
@@ -36,3 +38,4 @@ Escopo técnico maior que capacidade do time ou dependência externa não valida
 - `workflow/prompts/decompose-atomic-tasks.prompt.md`
 - `workflow/workflow/09-approval-gates-policy.md`
 - `workflow/templates/gates/techlead-approval.md.template`
+- `workflow/skills/complexity-classification-skill.md`

@@ -25,6 +25,7 @@ Arquivo: `/<alvo>/.github/gates/architect-approval.md`
 - Fragilidade arquitetural crítica sem mitigação
 - Dependência externa não validada
 - Incompatibilidade com `stack.md`
+- Complexidade `7-10` sem alternativas, ADR, spike ou decisão arquitetural suficiente
 
 ## Tech lead gate
 
@@ -39,6 +40,7 @@ Mesma semântica `APPROVED` | `BLOCKED`.
 - Testabilidade ou observabilidade ausentes no plano
 - Tarefas atômicas não decompostas para escopo da entrega
 - Dúvida bloqueante em `unresolved-questions.md` sem ação de desbloqueio
+- Complexidade `4+` sem nota, técnica, confidence, evidence e validação compatíveis
 
 ## Desenvolvimento
 

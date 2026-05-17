@@ -8,20 +8,21 @@ Execute **antes de cada handoff** no projeto alvo.
 2. `gates/*` — status compatível com BMAD e memory
 3. `memory/*` — sem contradição com `evidence/`
 4. `task-memory.md` — tarefas alinhadas ao execution plan
-5. `unresolved-questions.md` — bloqueios críticos não ignorados
+5. `unresolved-questions.md` — sem bloqueios críticos `open`
+6. Requisitos — critérios de aceite, premissas e dúvidas estão explícitos
+7. Próximo agente — recebe contexto suficiente para continuar sem inferir
+8. Complexidade — nota, técnica, confidence e blockers estão registrados quando aplicável
 
 ## Saída
 
-Atualizar `validation-history.md`:
+Adicionar uma linha em `validation-history.md` no formato canônico:
 
-```yaml
-consistency-check: pass | fail
-timestamp: <ISO8601>
-agent: <agente atual>
-notes: <lista de inconsistências ou OK>
-```
+| Timestamp | Tipo | Resultado | Agente | Notas |
+|-----------|------|-----------|--------|-------|
+| <ISO8601> | self-consistency | pass/fail | <agente atual> | <inconsistências, blockers ou OK> |
 
 ## Regra
 
-- `fail` → não fazer handoff; corrigir memory ou escalar
+- `fail` → não fazer handoff; corrigir memory, declarar blocker ou escalar
 - `pass` → atualizar `workflow-state.md` com próximo agente
+- Requisito ambíguo sem critério de aceite testável → `fail` e blocker

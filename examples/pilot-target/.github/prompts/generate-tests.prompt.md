@@ -17,11 +17,13 @@ Gerar ou complementar testes automatizados no projeto alvo.
 - Testes determinísticos; sem dependência de rede externa sem mock
 - Nomear `Method_Scenario_Expected`
 - Cobrir happy path + pelo menos um caso de erro
+- Cobrir Domain/Application com unit tests e contratos API/infra com integração quando aplicável
+- Relacionar testes aos critérios de aceite e à camada afetada
 
 ## Passos
 
-1. Executar `dotnet test` após geração.
-2. Registrar resultado em `command-execution-report-template.md`.
+1. Executar `/.github/scripts/run-tests.*` após geração.
+2. Registrar comando, exit code e resultado em `command-execution-report-template.md`.
 
 ## Saída
 

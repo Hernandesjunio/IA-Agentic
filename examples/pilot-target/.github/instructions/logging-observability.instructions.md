@@ -4,6 +4,7 @@
 
 - `ILogger<T>` estruturado; níveis corretos (Information vs Warning).
 - Não logar dados sensíveis.
+- Incluir correlation id, tenant/user id seguro ou job id quando aplicável.
 
 ## Correlation
 
@@ -12,6 +13,7 @@
 ## Métricas
 
 - OpenTelemetry ou App Insights conforme `stack.md`.
+- Medir latência, erro, throughput e dependência externa para fluxos críticos.
 
 ## Alertas
 

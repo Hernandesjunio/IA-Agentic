@@ -5,7 +5,7 @@ current_agent: reviewer-agent
 target_project_path: examples/pilot-target
 workflow_root_path: IA-Agentic
 last_handoff: backend-developer-agent → reviewer-agent
-consistency_check: pass
+last_self_consistency: memory/validation-history.md latest self-consistency pass
 updated_at: 2026-05-17
 ---
 

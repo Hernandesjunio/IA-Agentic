@@ -12,3 +12,9 @@
 ## Validação
 
 - Erros de validação → 400 com detalhes por campo.
+
+## Fail-fast
+
+- Configuração obrigatória inválida deve falhar no startup.
+- Não engolir exceções sem log estruturado, métrica ou compensação definida.
+- Fallback deve estar documentado no execution plan ou ADR.

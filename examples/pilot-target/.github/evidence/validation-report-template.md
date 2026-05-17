@@ -9,9 +9,9 @@
 |--------|-----------|-------|
 | `check-stack-defined.sh` | PASS | stack status: defined |
 | `check-approval-gates.sh` | PASS | architect + techlead APPROVED |
-| `check-memory-consistency.sh` | PASS | consistency-check: pass |
-| `check-evidence-trail.sh` | PASS | diretório evidence presente |
-| `validate-solution.sh` | PASS | stack + gates |
+| `check-memory-consistency.sh` | PASS | último `self-consistency` em `validation-history.md` é `pass` |
+| `check-evidence-trail.sh` | PASS | evidence preenchida com conteúdo objetivo |
+| `validate-solution.sh` | PASS | stack + gates + memory + evidence + test + format |
 
 ## Negative validation
 

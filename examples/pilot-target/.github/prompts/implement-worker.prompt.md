@@ -15,8 +15,9 @@ Mesmas de `implement-backend-api.prompt.md`.
 
 1. `Host.CreateDefaultBuilder` / Worker SDK conforme stack.
 2. Hosted services, filas ou timers documentados no plano.
-3. Graceful shutdown e health checks se exigidos.
-4. Evidence de execução local ou testes.
+3. `CancellationToken`, graceful shutdown e health checks se exigidos.
+4. Retry/backoff, timeout, DLQ e idempotência quando houver mensageria.
+5. Evidence de execução local ou testes.
 
 ## Saída
 

@@ -16,6 +16,9 @@ Revisar SQL/migrations no projeto alvo.
 - [ ] Índices para filtros/joins frequentes
 - [ ] Sem `SELECT *` em hot paths
 - [ ] Transações e isolamento adequados
+- [ ] Plano de execução ou métrica equivalente para queries críticas
+- [ ] Risco de lock, rollback e migração reversível avaliado
+- [ ] SQL parametrizado; sem concatenação insegura
 - [ ] Compatível com `model-analysis` / ADRs
 
 ## Saída

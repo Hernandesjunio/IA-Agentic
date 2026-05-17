@@ -17,3 +17,9 @@
 ## Health
 
 - Health checks se exposto (K8s, Azure).
+- Readiness deve refletir dependências críticas quando a plataforma usar probes.
+
+## Observabilidade
+
+- Logs estruturados com correlation/job id.
+- Métricas para throughput, erro, retry e latência quando o worker for crítico.

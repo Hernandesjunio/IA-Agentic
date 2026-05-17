@@ -9,6 +9,9 @@ Seguir `stack.md` (xUnit, NUnit, MSTest).
 - Unit: domínio e handlers isolados (mocks).
 - Integração: API/DB com Testcontainers ou DB local se na stack.
 - Evitar testes flaky (sem `Thread.Sleep`).
+- Domain/Application: validar invariantes, casos de uso e erros de regra.
+- Infrastructure: validar mapeamentos, queries e adapters com integração controlada.
+- API/Functions/Worker: validar contratos, auth, ProblemDetails, idempotência e observabilidade relevante.
 
 ## Nomenclatura
 
@@ -17,6 +20,7 @@ Seguir `stack.md` (xUnit, NUnit, MSTest).
 ## CI
 
 - Comando padrão: `dotnet test --no-build` ou conforme script em `.github/scripts/run-tests.*`.
+- Skip de teste exige blocker, evidence ou decisão explícita no validation report.
 
 ## Evidence
 

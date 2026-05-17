@@ -64,7 +64,11 @@ fi
 critical_blockers=0
 if [[ -f "$GITHUB/memory/unresolved-questions.md" ]]; then
   critical_blockers=$(awk -F'|' '
-    /^\| UQ-/ && $5 ~ /open/ && $2 !~ /não bloqueia|opcional|fase posterior/i { c++ }
+    /^\|/ && $0 !~ /^\|[[:space:]-]+\|/ {
+      line=tolower($0)
+      if ($2 ~ /^[[:space:]]*(ID)?[[:space:]]*$/) next
+      if ($5 ~ /open/ && line !~ /não bloqueia|nao bloqueia|non-blocking|opcional|fase posterior/) c++
+    }
     END { print c+0 }' "$GITHUB/memory/unresolved-questions.md")
 fi
 

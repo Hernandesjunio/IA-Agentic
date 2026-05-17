@@ -16,3 +16,5 @@
 ## Evidence
 
 Incluir plano de execução ou métricas em review SQL quando mudança crítica.
+- Registrar impacto esperado, ambiente da medição e risco de lock/rollback.
+- Para hot paths, incluir cardinalidade esperada e índice usado.

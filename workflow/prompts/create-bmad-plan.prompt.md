@@ -23,6 +23,7 @@ Gere ou atualize o pacote BMAD no **projeto alvo** (`/.github/bmad/`).
 ## Saída
 
 - Arquivos BMAD atualizados no alvo
+- Diagramas aplicáveis atualizados em `/.github/diagrams/` quando arquitetura ou fluxo mudarem
 - Entrada em `evidence/evidence-trail-template.md`
 - Atualizar `memory/memory.md` com links
 

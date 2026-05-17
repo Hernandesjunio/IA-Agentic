@@ -11,7 +11,10 @@ flowchart TD
   Bootstrap --> StackCheck{stack.md status defined?}
   StackCheck -->|não| FillStack[Preencher stack / user validation]
   FillStack --> StackCheck
-  StackCheck -->|sim| Classify{Tipo de trabalho}
+  StackCheck -->|sim| Complexity{Complexidade classificada?}
+  Complexity -->|não, demanda ampla| ClassifyComplex[Aplicar complexity-classification-skill]
+  ClassifyComplex --> Classify
+  Complexity -->|sim ou simples| Classify{Tipo de trabalho}
   Classify -->|feature| RouteF[Roteamento feature]
   Classify -->|refactor| RouteR[Roteamento refactor]
   Classify -->|bugfix| RouteB[Roteamento bugfix]
@@ -25,7 +28,9 @@ flowchart TD
   Refine --> Arch
   GateA -->|APPROVED| TL[techlead-agent]
   TLdirect --> GateT
-  TL --> GateT{techlead APPROVED?}
+  TL --> PlanCheck{complexidade/plano validado?}
+  PlanCheck -->|não| Refine
+  PlanCheck -->|sim| GateT{techlead APPROVED?}
   GateT -->|BLOCKED| Refine
   GateT -->|APPROVED| ReqCheck{requisitos claros e sem blocker crítico?}
   ReqCheck -->|não| Refine
@@ -43,5 +48,6 @@ flowchart TD
 ## Legenda
 
 - **Hard stop:** stack não `defined`; gate `BLOCKED`; requisito ambíguo bloqueante; self-consistency `fail`
+- **Complexidade:** demandas amplas usam rubrica objetiva antes do plano/decomposição
 - **Handoff:** sempre após memory + último `self-consistency` em `validation-history.md` = `pass`
 - **Projeto alvo:** todos os artefatos de estado em `/.github/`

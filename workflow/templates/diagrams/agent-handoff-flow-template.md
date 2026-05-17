@@ -9,7 +9,8 @@ flowchart LR
   O[orchestrator] --> S[stack defined]
   S --> A[architect APPROVED]
   A --> T[techlead APPROVED]
-  T --> B{sem blocker critico open?}
+  T --> C[complexidade + plano validado]
+  C --> B{sem blocker critico open?}
   B -->|nao| Rf[refinamento]
   B -->|sim| M[memory + validation-history pass]
   M --> D[developer]

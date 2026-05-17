@@ -28,6 +28,7 @@ Entregar ao próximo agente:
 - Lista de bloqueios abertos (`unresolved-questions.md`)
 - Última linha `self-consistency | pass` em `validation-history.md`
 - Evidence relevante para as decisões e validações da etapa
+- Diagrama de handoff/arquitetura atualizado quando o fluxo da entrega mudar
 
 ## Critérios de parada
 

@@ -1,8 +1,8 @@
 # Workflow metrics report
 
-**Projeto alvo:** c:/_projeto/IA-Agentic/examples/pilot-target  
+**Projeto alvo:** examples/pilot-target  
 **Período:** piloto  
-**Gerado em:** 2026-05-17T12:38:52Z (collect-workflow-metrics.sh)  
+**Gerado em:** 2026-05-17T14:20:05Z (collect-workflow-metrics.sh)  
 **Baseline (opcional):** n/a — primeira medição piloto
 
 ---
@@ -38,7 +38,7 @@
 |---------|-------|------|-----|
 | Tempo até stack defined | ver workflow-state histórico | estável/↓ | manual |
 | Scripts com evidence | 2 comando(s) registrados | ≥ 1/etapa | ✓ |
-| Clareza handoff (1–5) | 5 (piloto: BMAD + task-memory suficientes para dev) | ≥ 4 | ✓ |
+| Clareza handoff (1–5) | _preencher_ | ≥ 4 | manual |
 
 ## Experimento E — Definition of done
 

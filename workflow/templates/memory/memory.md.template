@@ -14,6 +14,11 @@ Ver `workflow-state.md`.
 
 ## Links rápidos
 
+- estado da sessão: `../workflow-state.md`
 - stack: `../stack.md`
 - gates: `../gates/`
 - BMAD: `../bmad/`
+- histórico de validação / self-consistency: `validation-history.md`
+- perguntas em aberto e bloqueios: `unresolved-questions.md`
+- tarefas: `task-memory.md`
+- evidence operacional: `../evidence/`

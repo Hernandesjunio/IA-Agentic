@@ -26,6 +26,40 @@ function Test-PopulatedTableRow {
     return [bool]$rows
 }
 
+function Get-BlockingUnresolvedCount {
+    param([string]$Path)
+    if (-not (Test-Path $Path)) { return 0 }
+    $statusCol = -1
+    $impactoCol = -1
+    $count = 0
+    foreach ($line in Get-Content $Path) {
+        if ($line -notmatch '^\|') { continue }
+        $cols = $line.Split('|')
+        $lowerLine = $line.ToLowerInvariant()
+        if ($lowerLine -match 'status' -and $lowerLine -match 'impacto') {
+            for ($i = 0; $i -lt $cols.Count; $i++) {
+                $name = $cols[$i].Trim().ToLowerInvariant()
+                if ($name -eq 'status') { $statusCol = $i }
+                if ($name -eq 'impacto') { $impactoCol = $i }
+            }
+            continue
+        }
+        if ($statusCol -lt 0 -or $impactoCol -lt 0) { continue }
+        if ($line -match '^\|[\s-]+\|') { continue }
+        if ($cols.Count -le [Math]::Max($statusCol, $impactoCol)) { continue }
+        $id = $cols[2].Trim()
+        if (-not $id -or $id.ToLowerInvariant() -eq 'id') { continue }
+        $st = $cols[$statusCol].Trim().ToLowerInvariant()
+        $im = $cols[$impactoCol].Trim().ToLowerInvariant()
+        if ($st -notmatch 'open') { continue }
+        if (-not $im) { continue }
+        $nb = $im -match 'não bloqueante|nao bloqueante|non-blocking|não-bloqueante|opcional|fase posterior'
+        $bl = ($im -match 'bloqueante') -and -not $nb
+        if ($bl) { $count++ }
+    }
+    return $count
+}
+
 $populatedAny = $false
 foreach ($file in $files) {
     $content = Get-Content $file.FullName -Raw
@@ -161,11 +195,131 @@ if ((Test-Path $confidence) -and (Test-PopulatedTableRow -Path $confidence)) {
     }
 }
 
+$trailPath = Join-Path $evidenceDir "evidence-trail-template.md"
+if ((Test-Path $trailPath) -and (Test-PopulatedTableRow -Path $trailPath)) {
+    $tsCol = -1; $acCol = -1; $reCol = -1; $rfCol = -1
+    $dataRows = 0
+    $badTrail = $false
+    foreach ($line in Get-Content $trailPath) {
+        if ($line -notmatch '^\|') { continue }
+        $cols = $line.Split('|')
+        $lowerLine = $line.ToLowerInvariant()
+        if ($lowerLine -match 'timestamp' -and ($lowerLine -match 'ação|acao') -and $lowerLine -match 'resultado' -and $lowerLine -match 'ref') {
+            $tsCol = $acCol = $reCol = $rfCol = -1
+            for ($i = 0; $i -lt $cols.Count; $i++) {
+                $name = $cols[$i].Trim().ToLowerInvariant()
+                if ($name -eq 'timestamp') { $tsCol = $i }
+                if ($name -eq 'ação' -or $name -eq 'acao') { $acCol = $i }
+                if ($name -eq 'resultado') { $reCol = $i }
+                if ($name -eq 'ref') { $rfCol = $i }
+            }
+            continue
+        }
+        if ($line -match '^\|[\s-]+\|' -or $tsCol -lt 0 -or $acCol -lt 0 -or $reCol -lt 0 -or $rfCol -lt 0) { continue }
+        if ($cols.Count -le [Math]::Max($tsCol, [Math]::Max($acCol, [Math]::Max($reCol, $rfCol)))) { continue }
+        $t = $cols[$tsCol].Trim()
+        $a = $cols[$acCol].Trim()
+        $rs = $cols[$reCol].Trim()
+        $rfv = $cols[$rfCol].Trim()
+        if (-not $t -or $t.ToLowerInvariant() -eq 'timestamp') { continue }
+        if (-not $a -or $a.ToLowerInvariant() -match '^(ação|acao)$') { continue }
+        if (-not $rs -or $rs.ToLowerInvariant() -eq 'resultado') { continue }
+        $dataRows++
+        if (-not $rfv -or $rfv.ToLowerInvariant() -eq 'ref') {
+            Write-Error "Evidence trail rows require non-empty Ref: $line"
+            $badTrail = $true
+            break
+        }
+    }
+    if ($badTrail) { exit 1 }
+    if ($dataRows -gt 0 -and ($tsCol -lt 0 -or $acCol -lt 0 -or $reCol -lt 0 -or $rfCol -lt 0)) {
+        Write-Error "evidence-trail-template.md has data-like rows but header missing Timestamp/Ação/Resultado/Ref"
+        exit 1
+    }
+}
+
+$workflowState = Join-Path $ProjectRoot ".github\workflow-state.md"
+$valReportPath = Join-Path $evidenceDir "validation-report-template.md"
+if ((Test-Path $workflowState) -and (Select-String -Path $workflowState -Pattern '^\s*phase:\s*review\s*$' -Quiet)) {
+    if (-not (Test-Path $valReportPath)) {
+        Write-Error "validation-report-template.md expected when workflow-state phase is review"
+        exit 1
+    }
+    if (-not (Test-PopulatedTableRow -Path $valReportPath)) {
+        Write-Error "validation-report-template.md must contain populated script rows when phase is review"
+        exit 1
+    }
+    $inScriptsSection = $false
+    $scrCol = -1
+    $exCol = -1
+    foreach ($line in Get-Content $valReportPath) {
+        if ($line -match '^##\s+') {
+            if ($line.ToLowerInvariant() -match '^##\s+scripts') {
+                $inScriptsSection = $true
+            }
+            else {
+                $inScriptsSection = $false
+            }
+            $scrCol = -1
+            $exCol = -1
+            continue
+        }
+        if (-not $inScriptsSection -or $line -notmatch '^\|') { continue }
+        $cols = $line.Split('|')
+        $lowerLine = $line.ToLowerInvariant()
+        if ($lowerLine -match 'script' -and $lowerLine -match 'exit') {
+            $scrCol = -1
+            $exCol = -1
+            for ($i = 0; $i -lt $cols.Count; $i++) {
+                $name = $cols[$i].Trim().ToLowerInvariant()
+                if ($name -eq 'script') { $scrCol = $i }
+                if ($name -match '^exit') { $exCol = $i }
+            }
+            continue
+        }
+        if ($line -match '^\|[\s-]+\|' -or $scrCol -lt 0 -or $exCol -lt 0) { continue }
+        if ($cols.Count -le [Math]::Max($scrCol, $exCol)) { continue }
+        $scell = $cols[$scrCol].Trim()
+        $ec = $cols[$exCol].Trim()
+        if (-not $scell -or $scell.ToLowerInvariant() -eq 'script') { continue }
+        if ($ec -notmatch '^\d+$') {
+            Write-Error "Validation report scripts table requires numeric Exit code when Script is filled: $line"
+            exit 1
+        }
+    }
+    $inConcl = $false
+    $amb = $false
+    $gpass = $false
+    $gfail = $false
+    foreach ($line in Get-Content $valReportPath) {
+        if ($line -match '^##\s+') {
+            if ($line.ToLowerInvariant() -match '^##\s+conclus') {
+                $inConcl = $true
+            }
+            elseif ($inConcl) {
+                $inConcl = $false
+            }
+            continue
+        }
+        if (-not $inConcl) { continue }
+        if ($line -match '^\s*pass\s*$') { $gpass = $true }
+        elseif ($line -match '^\s*fail\s*$') { $gfail = $true }
+        elseif ($line -match '^\s*pass\s*\|\s*fail\s*$') { $amb = $true }
+    }
+    if ($amb -or (-not $gpass -and -not $gfail)) {
+        Write-Error "validation-report Conclusão must be explicit pass or fail (not only the model marker pass | fail)"
+        exit 1
+    }
+}
+
 $unresolved = Join-Path $memoryDir "unresolved-questions.md"
-if ((Test-Path $unresolved) -and (Select-String -Path $unresolved -Pattern '\|[^|]+\|[^|]+\|[^|]+\|[^|]*open' -Quiet)) {
+$blocking = Get-BlockingUnresolvedCount -Path $unresolved
+if ($blocking -gt 0) {
     $blockerFiles = @(Get-ChildItem $evidenceDir -Filter "blocker-declaration*.md" -File -ErrorAction SilentlyContinue)
-    if ($blockerFiles.Count -eq 0) {
-        Write-Warning "Open unresolved questions found without blocker declaration evidence"
+    $evidenceBlocked = Get-ChildItem $evidenceDir -Filter "*.md" -File -ErrorAction SilentlyContinue |
+        Where-Object { (Select-String -Path $_.FullName -Pattern 'status:\s*open|BLOCKED' -Quiet) }
+    if ($blockerFiles.Count -eq 0 -and -not $evidenceBlocked) {
+        Write-Warning "Open blocking unresolved questions found without blocker declaration evidence"
     }
 }
 

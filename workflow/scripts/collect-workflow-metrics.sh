@@ -57,17 +57,57 @@ fi
 contradictions_open=0
 if [[ -f "$GITHUB/memory/contradiction-log.md" ]]; then
   contradictions_open=$(awk -F'|' '
-    /^\| [^|]+ \|/ && $5 ~ /open/ && $2 !~ /^[[:space:]]*$/ { c++ }
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function lower(s) { return tolower(s) }
+    BEGIN { res_col=0; c=0 }
+    /^\|/ && lower($0) ~ /\|[[:space:]]*id[[:space:]]*\|/ && lower($0) ~ /fontes em conflito|fontes/ {
+      res_col=0
+      for (i=1; i<=NF; i++) {
+        cell=lower(trim($i))
+        if (cell == "resolução" || cell == "resolucao") res_col=i
+        else if (cell ~ /^status[[:space:]]*\/[[:space:]]*resolu/) res_col=i
+      }
+      next
+    }
+    /^\|/ {
+      if (!res_col) next
+      if ($0 ~ /^\|[[:space:]-]+\|/) next
+      id=trim($2)
+      if (id == "" || lower(id) == "id") next
+      val=lower(trim($(res_col)))
+      if (val == "") next
+      if (val ~ /^(open|pendente|em aberto)$/ || val ~ /^pendente|^open([^a-z]|$)/)
+        c++
+    }
     END { print c+0 }' "$GITHUB/memory/contradiction-log.md")
 fi
 
 critical_blockers=0
 if [[ -f "$GITHUB/memory/unresolved-questions.md" ]]; then
   critical_blockers=$(awk -F'|' '
-    /^\|/ && $0 !~ /^\|[[:space:]-]+\|/ {
-      line=tolower($0)
-      if ($2 ~ /^[[:space:]]*(ID)?[[:space:]]*$/) next
-      if ($5 ~ /open/ && line !~ /não bloqueia|nao bloqueia|non-blocking|opcional|fase posterior/) c++
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function lower(s) { return tolower(s) }
+    BEGIN { status_col=0; impacto_col=0; c=0 }
+    /^\|/ && lower($0) ~ /status/ && lower($0) ~ /impacto/ {
+      for (i=1; i<=NF; i++) {
+        cell=lower(trim($i))
+        if (cell == "status") status_col=i
+        if (cell == "impacto") impacto_col=i
+      }
+      next
+    }
+    /^\|/ {
+      if (!status_col || !impacto_col) next
+      if ($0 ~ /^\|[[:space:]-]+\|/) next
+      id=trim($2)
+      if (id == "" || lower(id) == "id") next
+      st=lower(trim($(status_col)))
+      im=lower(trim($(impacto_col)))
+      if (st !~ /open/) next
+      if (im == "") next
+      nb=(im ~ /não bloqueante|nao bloqueante|non-blocking|não-bloqueante|opcional|fase posterior/)
+      bl=(im ~ /bloqueante/ && !nb)
+      if (bl) c++
     }
     END { print c+0 }' "$GITHUB/memory/unresolved-questions.md")
 fi

@@ -156,9 +156,138 @@ if [[ -f "$confidence" ]] && has_populated_table_row "$confidence"; then
   ' "$confidence" || exit 1
 fi
 
-if [[ -f "$MEMORY/unresolved-questions.md" ]] && grep -Eiq '\|[^|]+\|[^|]+\|[^|]+\|[^|]*open' "$MEMORY/unresolved-questions.md"; then
+trail="$EVIDENCE/evidence-trail-template.md"
+if [[ -f "$trail" ]] && has_populated_table_row "$trail"; then
+  trail_rc=0
+  awk -F'|' '
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function lower(s) { return tolower(s) }
+    BEGIN { ts=ac=re=rf=0; bad=0; data_rows=0 }
+    /^\|/ && lower($0) ~ /timestamp/ && (lower($0) ~ /ação|acao/) && lower($0) ~ /resultado/ && lower($0) ~ /ref/ {
+      ts=ac=re=rf=0
+      for (i=1; i<=NF; i++) {
+        c=lower(trim($i))
+        if (c == "timestamp") ts=i
+        if (c == "ação" || c == "acao") ac=i
+        if (c == "resultado") re=i
+        if (c == "ref") rf=i
+      }
+      next
+    }
+    /^\|/ && $0 !~ /^\|[[:space:]-]+\|/ {
+      if (!(ts && ac && re && rf)) next
+      t=trim($(ts)); a=trim($(ac)); rs=trim($(re)); rfv=trim($(rf))
+      if (t == "" || lower(t) == "timestamp") next
+      if (a == "" || lower(a) ~ /^(ação|acao)$/) next
+      if (rs == "" || lower(rs) == "resultado") next
+      data_rows++
+      if (rfv == "" || lower(rfv) == "ref") {
+        print "Evidence trail rows require non-empty Ref: " $0 > "/dev/stderr"
+        bad=1
+      }
+    }
+    END {
+      if (bad) exit 1
+      if (data_rows && !(ts && ac && re && rf)) {
+        print "evidence-trail-template.md has data-like rows but header missing Timestamp/Ação/Resultado/Ref" > "/dev/stderr"
+        exit 2
+      }
+      exit 0
+    }
+  ' "$trail" || trail_rc=$?
+  [[ "$trail_rc" -eq 0 ]] || exit "$trail_rc"
+fi
+
+WORKFLOW_STATE="$ROOT/.github/workflow-state.md"
+valrep="$EVIDENCE/validation-report-template.md"
+if [[ -f "$WORKFLOW_STATE" ]] && grep -Eiq '^[[:space:]]*phase:[[:space:]]*review[[:space:]]*$' "$WORKFLOW_STATE"; then
+  [[ -f "$valrep" ]] || fail "validation-report-template.md expected when workflow-state phase is review"
+  if has_populated_table_row "$valrep"; then
+    awk -F'|' '
+      function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+      function lower(s) { return tolower(s) }
+      /^##[[:space:]]+/ {
+        ll=lower($0)
+        if (ll ~ /^##[[:space:]]+scripts/) in_scripts=1
+        else in_scripts=0
+        scr=ex=0
+        next
+      }
+      in_scripts && /^\|/ && lower($0) ~ /script/ && lower($0) ~ /exit/ {
+        scr=ex=0
+        for (i=1; i<=NF; i++) {
+          col=trim($i); l=lower(col)
+          if (l ~ /^script$/) scr=i
+          if (l ~ /exit/) ex=i
+        }
+        next
+      }
+      in_scripts && /^\|/ && $0 !~ /^\|[[:space:]-]+\|/ {
+        if (!(scr && ex)) next
+        scell=trim($(scr)); ec=trim($(ex))
+        if (scell == "" || lower(scell) ~ /^script$/) next
+        if (ec !~ /^[0-9]+$/) {
+          print "Validation report scripts table requires numeric Exit code when Script is filled: " $0 > "/dev/stderr"
+          exit 2
+        }
+      }
+      END {}
+    ' "$valrep" || exit 1
+    awk '
+      BEGIN { amb=gpass=gfail=in_sec=0 }
+      /^##[[:space:]]+/ && tolower($0) ~ /^##[[:space:]]+conclus/ { in_sec=1; next }
+      in_sec && /^##[[:space:]]+/ { in_sec=0; next }
+      in_sec && /^[[:space:]]*pass[[:space:]]*$/ { gpass=1 }
+      in_sec && /^[[:space:]]*fail[[:space:]]*$/ { gfail=1 }
+      in_sec && /^[[:space:]]*pass[[:space:]]*\|[[:space:]]*fail[[:space:]]*$/ { amb=1 }
+      END {
+        if (amb) exit 3
+        if (gpass || gfail) exit 0
+        exit 4
+      }
+    ' "$valrep"
+    awk_rc=$?
+    if [[ "$awk_rc" == "4" ]] || [[ "$awk_rc" == "3" ]]; then
+      fail "validation-report Conclusão must be explicit pass or fail (not only the model marker pass | fail)"
+    fi
+  else
+    fail "validation-report-template.md must contain populated script rows when phase is review"
+  fi
+fi
+
+blocking_unresolved="0"
+if [[ -f "$MEMORY/unresolved-questions.md" ]]; then
+  blocking_unresolved="$(awk -F'|' '
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    function lower(s) { return tolower(s) }
+    BEGIN { status_col=0; impacto_col=0; c=0 }
+    /^\|/ && lower($0) ~ /status/ && lower($0) ~ /impacto/ {
+      for (i=1; i<=NF; i++) {
+        cell=lower(trim($i))
+        if (cell == "status") status_col=i
+        if (cell == "impacto") impacto_col=i
+      }
+      next
+    }
+    /^\|/ {
+      if (!status_col || !impacto_col) next
+      if ($0 ~ /^\|[[:space:]-]+\|/) next
+      id=trim($2)
+      if (id == "" || lower(id) == "id") next
+      st=lower(trim($(status_col)))
+      im=lower(trim($(impacto_col)))
+      if (st !~ /open/) next
+      if (im == "") next
+      nb=(im ~ /não bloqueante|nao bloqueante|non-blocking|não-bloqueante|opcional|fase posterior/)
+      bl=(im ~ /bloqueante/ && !nb)
+      if (bl) c++
+    }
+    END { print c+0 }
+  ' "$MEMORY/unresolved-questions.md")"
+fi
+if [[ -f "$MEMORY/unresolved-questions.md" ]] && [[ "${blocking_unresolved:-0}" -gt 0 ]]; then
   if ! ls "$EVIDENCE"/blocker-declaration*.md >/dev/null 2>&1 && ! grep -Riq 'status:[[:space:]]*open\|BLOCKED' "$EVIDENCE"; then
-    echo "WARN: open unresolved questions found without blocker declaration evidence" >&2
+    echo "WARN: open blocking unresolved questions found without blocker declaration evidence" >&2
   fi
 fi
 

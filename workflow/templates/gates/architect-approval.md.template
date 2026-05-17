@@ -9,7 +9,7 @@ updated_by: architect-agent
 
 ## Critérios para APPROVED
 
-- [ ] Plano arquitetural completo em `bmad/architecture-plan-template.md`
+- [ ] Plano arquitetural completo em `bmad/architecture-plan-template.md` *(nome “template”; no alvo é documento de trabalho até `APPROVED` — mesmo nome copiado do bootstrap `workflow/templates/bmad/`)*  
 - [ ] Alinhado com `stack.md` (`status: defined`)
 - [ ] Camadas, boundaries e direção de dependência definidos
 - [ ] Critérios SOLID/Clean Architecture aplicáveis registrados

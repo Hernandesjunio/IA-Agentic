@@ -90,12 +90,26 @@ if [[ -f "$CONTRADICTIONS" ]]; then
   open_contradictions="$(
     awk -F'|' '
       function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+      function lower(s) { return tolower(s) }
+      BEGIN { res_col=0; c=0 }
+      /^\|/ && lower($0) ~ /\|[[:space:]]*id[[:space:]]*\|/ && lower($0) ~ /fontes em conflito|fontes/ {
+        res_col=0
+        for (i=1; i<=NF; i++) {
+          cell=lower(trim($i))
+          if (cell == "resolução" || cell == "resolucao") res_col=i
+          else if (cell ~ /^status[[:space:]]*\/[[:space:]]*resolu/) res_col=i
+        }
+        next
+      }
       /^\|/ {
+        if (!res_col) next
         if ($0 ~ /^\|[[:space:]-]+\|/) next
         id=trim($2)
-        if (id == "" || tolower(id) == "id") next
-        line=tolower($0)
-        if (line ~ /\|[[:space:]]*open[[:space:]]*\|?/) c++
+        if (id == "" || lower(id) == "id") next
+        val=lower(trim($(res_col)))
+        if (val == "") next
+        if (val ~ /^(open|pendente|em aberto)$/ || val ~ /^pendente|^open([^a-z]|$)/)
+          c++
       }
       END { print c+0 }
     ' "$CONTRADICTIONS"

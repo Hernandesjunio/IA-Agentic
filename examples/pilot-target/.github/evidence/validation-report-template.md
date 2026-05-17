@@ -5,13 +5,23 @@
 
 ## Scripts executados
 
-| Script | Resultado | Notas |
-|--------|-----------|-------|
-| `check-stack-defined.sh` | PASS | stack status: defined |
-| `check-approval-gates.sh` | PASS | architect + techlead APPROVED |
-| `check-memory-consistency.sh` | PASS | último `self-consistency` em `validation-history.md` é `pass` |
-| `check-evidence-trail.sh` | PASS | evidence preenchida com conteúdo objetivo |
-| `validate-solution.sh` | PASS | stack + gates + memory + evidence + test + format |
+| Script | Exit code | Saída resumida |
+|--------|-----------|----------------|
+| `check-stack-defined.sh` | 0 | stack status: defined |
+| `check-approval-gates.sh` | 0 | architect + techlead APPROVED |
+| `check-memory-consistency.sh` | 0 | último `self-consistency` em `validation-history.md` é `pass` |
+| `check-evidence-trail.sh` | 0 | evidence preenchida com conteúdo objetivo |
+| `validate-solution.sh` | 0 | stack + gates + memory + evidence + test + format |
+
+## Conclusão
+
+pass
+
+## Gaps
+
+| Gap | Impacto | Próxima ação |
+|-----|---------|--------------|
+| | | |
 
 ## Negative validation
 

@@ -1,5 +1,7 @@
 # Contradiction log
 
-| ID | Descrição | Fontes em conflito | Resolução |
-|----|-----------|-------------------|-----------|
-| | | | open |
+Contrato da última coluna: **`pendente`** ou **`open`** enquanto a contradição não estiver tratada; **`resolvido`** (com nota breve no mesmo texto ou linha seguinte) quando fechada. Métricas e `check-memory-consistency` usam esta coluna (deteção por cabeçalho `Status / Resolução` ou `Resolução`).
+
+| ID | Descrição | Fontes em conflito | Status / Resolução |
+|----|-----------|-------------------|---------------------|
+| | | | pendente |

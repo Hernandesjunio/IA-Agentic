@@ -1,6 +1,6 @@
 # Workflow templates — melhorias de integridade (evidence, gates, memory)
 
-Status: proposto  
+Status: implementado (2026-05-17)  
 Escopo: templates em `workflow/templates/evidence/`, `workflow/templates/gates/`, `workflow/templates/memory/`  
 Data: 2026-05-17  
 Objetivo: consolidar inconsistências de referência, validação automatizada e condições de criação dos artefactos, com justificativa técnica e sugestão de ajuste.

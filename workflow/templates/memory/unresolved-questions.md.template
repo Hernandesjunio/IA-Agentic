@@ -2,7 +2,11 @@
 
 | ID | Pergunta / bloqueio | Responsável | Status | Impacto | Ação necessária | Evidence |
 |----|---------------------|-------------|--------|---------|-----------------|----------|
-| | | | open | bloqueante/não bloqueante | | |
+| | | | open | | | |
+
+## Impacto — valores aceites
+
+Use **`bloqueante`** ou **`não bloqueante`** (sinónimos aceites nos scripts: `non-blocking`, `opcional`, `fase posterior`; prefixos `nao`/`não` para não bloqueante). Deixar **Impacto** vazio com `Status = open` falha em `check-memory-consistency`.
 
 ## Regras
 

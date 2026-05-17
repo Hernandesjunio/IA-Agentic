@@ -13,11 +13,11 @@ updated_by: techlead-agent
 
 ## Critérios para APPROVED
 
-- [ ] `bmad/execution-plan-template.md` preenchido
+- [ ] `bmad/execution-plan-template.md` preenchido *(nome “template”; documento de trabalho no alvo até `APPROVED`; origem em `workflow/templates/bmad/`)*  
 - [ ] Complexidade, técnica, confidence e blockers registrados
 - [ ] Tarefas atômicas em `memory/task-memory.md`
 - [ ] Testes e observabilidade contemplados no plano
-- [ ] Validações `run-tests`, `check-format` e evidence planejadas
+- [ ] Validações `run-tests`, `check-format` e evidence planejadas *(scripts esperados em `.github/scripts/` após bootstrap conforme `workflow/templates/bootstrap-manifest.md`; até cópia, executar equivalentes em `workflow/scripts/` no contexto do workspace)*  
 - [ ] Compatível com `stack.md`
 
 ## Bloqueios (se BLOCKED)

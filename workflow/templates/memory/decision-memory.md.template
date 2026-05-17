@@ -1,5 +1,7 @@
 # Decision memory
 
+**Criar ou atualizar quando** houver decisão relevante para implementação, gates ou BMAD — antes do handoff quando mudar o rumo técnico ou de produto. Ver `workflow/prompts/update-memory.prompt.md` e política **04 — memory**.
+
 | Data | Decisão | Autor | ADR/ref |
 |------|---------|-------|---------|
 | | | | |

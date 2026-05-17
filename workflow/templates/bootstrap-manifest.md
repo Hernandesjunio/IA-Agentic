@@ -10,8 +10,7 @@ Copiar do repositório workflow para o **projeto alvo** (não sobrescrever arqui
 | `templates/gates/techlead-approval.md.template` | `.github/gates/techlead-approval.md` |
 | `templates/memory/*.md.template` | `.github/memory/*` (remover sufixo `.template`) |
 | `templates/bmad/*` | `.github/bmad/*` |
-| `templates/evidence/*` | `.github/evidence/*` |
-| `templates/evidence/blocker-declaration-template.md` | `.github/evidence/blocker-declaration-template.md` |
+| `templates/evidence/*` | `.github/evidence/*` (inclui `blocker-declaration-template.md`; sem entrada extra) |
 | `templates/adr/*` | `.github/adr/*` |
 | `templates/diagrams/*` | `.github/diagrams/*` |
 | `templates/metrics/workflow-metrics-report.md.template` | `.github/metrics/workflow-metrics-report.md` |

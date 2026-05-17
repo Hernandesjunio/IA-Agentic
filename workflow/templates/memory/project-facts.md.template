@@ -2,6 +2,8 @@
 
 Somente fatos **verificados** (código, docs, usuário, evidence).
 
+**Criar ou atualizar quando** um fato novo for confirmado por fonte primária ou após mudança material de stack/comportamento — manter como “ground truth” do alvo; evitar inferência sem evidence. Ver `workflow/prompts/update-memory.prompt.md` e política **04 — memory**.
+
 | Fato | Fonte | Verificado em |
 |------|-------|---------------|
 | | | |

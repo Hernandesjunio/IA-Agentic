@@ -29,3 +29,9 @@ Implementar backend no **projeto alvo** conforme plano aprovado.
 ## Escalação
 
 BLOCKED técnico → techlead ou architect.
+
+## Referências
+
+- `workflow/prompts/implement-backend-api.prompt.md` (e correlatos implement-*)
+- `workflow/instructions/backend-api.instructions.md`
+- `workflow/skills/backend-api-skill.md`

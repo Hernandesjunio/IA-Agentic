@@ -1,0 +1,12 @@
+# Build
+**/bin/
+**/obj/
+
+# SQLite pilot database
+**/*.db
+**/*.db-shm
+**/*.db-wal
+
+# IDE
+.vs/
+*.user

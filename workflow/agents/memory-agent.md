@@ -25,3 +25,11 @@ Manter consistência de `/.github/memory/` no projeto alvo e apoiar self-consist
 ## Escalação
 
 Contradições em `contradiction-log.md`
+
+## Referências
+
+- `workflow/workflow/04-memory-policy.md`
+- `workflow/workflow/03-handoff-protocol.md`
+- `workflow/prompts/update-memory.prompt.md`
+- `workflow/prompts/self-consistency-check.prompt.md`
+- Script: `check-memory-consistency` em `/.github/scripts/`

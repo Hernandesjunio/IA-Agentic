@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../tests/PilotCustomers.Tests/PilotCustomers.Tests.csproj" />
+  <Project Path="PilotCustomers.Api/PilotCustomers.Api.csproj" />
+  <Project Path="PilotCustomers.Domain/PilotCustomers.Domain.csproj" />
+  <Project Path="PilotCustomers.Infrastructure/PilotCustomers.Infrastructure.csproj" />
+</Solution>

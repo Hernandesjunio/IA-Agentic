@@ -30,3 +30,9 @@ Plano de execução técnico, decomposição atômica e aprovação para desenvo
 ## Escalação
 
 Escopo técnico maior que capacidade do time ou dependência externa não validada.
+
+## Referências
+
+- `workflow/prompts/decompose-atomic-tasks.prompt.md`
+- `workflow/workflow/09-approval-gates-policy.md`
+- `workflow/templates/gates/techlead-approval.md.template`

@@ -1,0 +1,59 @@
+# Workflow metrics report
+
+**Projeto alvo:**  
+**Período:**  
+**Gerado em:**  
+**Baseline (opcional):** entrega sem workflow / data
+
+---
+
+## Experimento A — Gates
+
+| Métrica | Valor | Meta | OK? |
+|---------|-------|------|-----|
+| Stack antes de código | | 100% | |
+| Dupla aprovação antes de dev | | 100% | |
+| Self-consistency pass rate | | ≥ 95% | |
+
+## Experimento B — Anti-alucinação
+
+| Métrica | Valor | Meta | OK? |
+|---------|-------|------|-----|
+| Decisões com evidence (%) | | ≥ 90% | |
+| Contradições open | | 0 | |
+| BLOCKED ignorado | | 0 | |
+
+## Experimento C — Entrega técnica
+
+| Métrica | Valor | Meta | OK? |
+|---------|-------|------|-----|
+| validate-solution | | exit 0 | |
+| run-tests | | exit 0 | |
+| Tarefas reabertas | | ↓ | |
+| Testes passando | | 100% escopo | |
+
+## Experimento D — Operacional
+
+| Métrica | Valor | Meta | OK? |
+|---------|-------|------|-----|
+| Tempo até stack defined | | estável/↓ | |
+| Scripts com evidence | | ≥ 1/etapa | |
+| Clareza handoff (1–5) | | ≥ 4 | |
+
+## Experimento E — Definition of done
+
+| # | Critério | OK? |
+|---|----------|-----|
+| 1 | stack defined | |
+| 2 | architect APPROVED | |
+| 3 | techlead APPROVED | |
+| 4 | tarefas done | |
+| 5 | evidence build/test | |
+| 6 | self-consistency pass final | |
+| 7 | sem bloqueios críticos open | |
+
+**Resultado E:** DONE | PARTIAL | FAIL
+
+## Notas e próximas ações
+
+<!-- Comparar com baseline; ações para Fase 12 revisão de riscos -->

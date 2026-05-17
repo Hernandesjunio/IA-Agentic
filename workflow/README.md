@@ -2,9 +2,13 @@
 
 Repositório **stateless** da esteira agentic para desenvolvimento backend. Não armazena estado de operações — apenas políticas, agentes, prompts, skills, instructions e **templates**.
 
+## Piloto
+
+`../examples/pilot-target/` — API + testes; fase `review`. Exercícios: `exercises/fase03-*` … `fase05-*`.
+
 ## Uso
 
-1. Abra um workspace com **dois projetos**: este repositório (workflow) + projeto alvo (aplicação).
+1. Abra um workspace com **dois projetos**: este repositório (workflow) + projeto alvo (aplicação ou piloto).
 2. Inicie a sessão instruindo o **orchestrator-agent** (`agents/orchestrator-agent.md`).
 3. Execute o bootstrap (`prompts/bootstrap-target-project.prompt.md`) para copiar templates → `/<projeto-alvo>/.github/`.
 4. Defina `stack.md` no projeto alvo antes de qualquer etapa além de bootstrap/refino de stack.
@@ -15,7 +19,9 @@ Repositório **stateless** da esteira agentic para desenvolvimento backend. Não
 | Pasta | Conteúdo |
 |-------|----------|
 | `workflow/` | Políticas 00–13 (overview, gates, catalog, quality, diagrama) |
-| `agents/` | Definições de agentes |
+| `agents/` | Definições de agentes (`agents/README.md`) |
+| `exercises/` | Walkthroughs (Fase 3–5, 11) |
+| `experiments/` | Protocolos A–E (Fase 11) |
 | `prompts/` | Prompts reutilizáveis |
 | `skills/` | Skills por domínio técnico |
 | `instructions/` | Instruções Copilot/IDE por área |

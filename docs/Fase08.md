@@ -1,6 +1,6 @@
-# Fase 8 — Prompt files
+# Fase 8 — Prompt files — concluída na estrutura
 
-Todos em `workflow/prompts/` — copiados ao alvo no bootstrap.
+Todos em `workflow/prompts/` — copiados ao alvo no bootstrap (`examples/pilot-target/.github/prompts/`).
 
 | Prompt | Uso |
 |--------|-----|
@@ -14,3 +14,7 @@ Todos em `workflow/prompts/` — copiados ao alvo no bootstrap.
 | `update-memory`, `validate-evidence-trail` | Memory/evidence |
 
 Copilot/VS Code: prompt files em `/<alvo>/.github/prompts/`
+
+## Próximo
+
+Implementação developer no piloto ou Fase 9–11.

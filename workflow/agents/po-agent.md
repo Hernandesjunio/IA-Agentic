@@ -26,3 +26,9 @@ Refinar história de negócio e artefatos BMAD iniciais no projeto alvo.
 ## Escalação
 
 Ambiguidade de negócio não resolvível sem o usuário.
+
+## Referências
+
+- `workflow/prompts/create-bmad-plan.prompt.md`
+- `workflow/workflow/01-bmad-lifecycle.md`
+- Templates: `workflow/templates/bmad/business-brief-template.md`, `model-analysis-template.md`

@@ -13,10 +13,14 @@ Esteira agentic **stateless** para desenvolvimento backend com Copilot / Cursor 
 
 ## Início rápido
 
-1. Abra workspace com este repo + **projeto alvo** (aplicação).
+1. Abra workspace com este repo + **projeto alvo** (aplicação ou piloto `examples/pilot-target/`).
 2. Instrua o `workflow/agents/orchestrator-agent.md`.
 3. Execute bootstrap: `workflow/prompts/bootstrap-target-project.prompt.md`.
 4. Defina `stack.md` no projeto alvo (`/.github/stack.md`).
+
+**Exercícios:** Fase 3–5 e [Fase 11 métricas](../workflow/exercises/fase11-metrics-experiment.md) no piloto `examples/pilot-target/`
+
+**Roadmap:** Fases 01–11 concluídas — ver `Fase11.md`
 
 ## Estrutura criada
 

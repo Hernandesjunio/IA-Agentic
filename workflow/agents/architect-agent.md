@@ -33,3 +33,9 @@ Decisão arquitetural que exige ADR e input do usuário.
 ## Quando escalar
 
 Contradição com `project-facts.md` ou evidence insuficiente.
+
+## Referências
+
+- `workflow/workflow/09-approval-gates-policy.md`
+- `workflow/templates/gates/architect-approval.md.template`
+- `workflow/templates/bmad/architecture-plan-template.md`

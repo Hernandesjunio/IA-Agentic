@@ -37,3 +37,10 @@ Contradições, falha de scripts de validação, ambiguidade de intenção.
 2. Executar `bootstrap-target-project.prompt.md` se `.github/` incompleto
 3. Validar `stack.md` e gates via scripts
 4. Rotear conforme `02-agent-routing-policy.md`
+
+## Referências
+
+- `workflow/prompts/bootstrap-target-project.prompt.md`
+- `workflow/workflow/02-agent-routing-policy.md`
+- `workflow/workflow/09-approval-gates-policy.md`
+- `workflow/templates/bootstrap-manifest.md`

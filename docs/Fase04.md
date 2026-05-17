@@ -1,6 +1,6 @@
-# Fase 4 — Anti-alucinação
+# Fase 4 — Anti-alucinação — aplicada no piloto
 
-Implementado em políticas e templates:
+## Políticas e templates (motor)
 
 | Técnica | Onde |
 |---------|------|
@@ -14,3 +14,15 @@ Implementado em políticas e templates:
 | Self-consistency | `03-handoff-protocol.md`, `self-consistency-check.prompt.md` |
 
 Prompts: `validate-evidence-trail.prompt.md`, `update-memory.prompt.md`
+
+## Aplicação no piloto
+
+| Artefato | Caminho |
+|----------|---------|
+| Relatório handoff | `examples/pilot-target/.github/evidence/fase04-handoff-report.md` |
+| Exercício | `workflow/exercises/fase04-pilot-anti-hallucination.md` |
+| Validação scripts | `examples/pilot-target/.github/evidence/validation-report-template.md` |
+
+## Próximo
+
+Fase 5–7 — memory/handoff/scripts validados no piloto; Fase 8+ ou implementação developer.

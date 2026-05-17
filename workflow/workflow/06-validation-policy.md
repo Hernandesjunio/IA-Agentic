@@ -34,3 +34,8 @@ Validações semânticas continuam obrigatórias por agente: suficiência de req
 - Antes de cada handoff, `check-memory-consistency` deve confirmar que o último `self-consistency` em `validation-history.md` é `pass`.
 - A mesma validação deve falhar quando houver blocker crítico `open` em `unresolved-questions.md`.
 - Requisito mal refinado sem critério de aceite testável deve ser tratado como blocker, não como premissa implícita.
+
+### Cadência de self-consistency na implementação
+
+- A **entrada** em `backend-developer-agent` exige, entre outras condições, último `self-consistency | pass` (ver `09-approval-gates-policy.md`).
+- Em implementação **longa ou em vários marcos** com handoff entre agentes ou entre fases de trabalho, repetir `03-handoff-protocol.md` **antes de cada handoff**: memory atualizada → evidence quando aplicável → novo self-consistency → `workflow-state.md`, de forma que o último registo em `validation-history.md` do tipo `self-consistency` seja `pass` quando o próximo agente assumir.

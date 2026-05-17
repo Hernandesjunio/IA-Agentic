@@ -32,7 +32,7 @@ Mapa operacional para agentes de IA (Cursor, Copilot, MCP). Este repositório é
 | `docs/` | REQUIREMENTS, Prompt, fases de implementação |
 | `.cursor/rules/` | Regras do IDE (ex.: conventional commits) |
 
-**Estado operacional (projeto alvo):** `/.github/stack.md`, `workflow-state.md`, `gates/`, `memory/`, `bmad/`, `evidence/`, `adr/`, `scripts/`, `prompts/`, `instructions/`, `skills/`.
+**Estado operacional (projeto alvo):** `/.github/stack.md`, `/.github/workflow-state.md`, `/.github/gates/`, `/.github/memory/`, `/.github/bmad/`, `/.github/evidence/`, `/.github/adr/`, `/.github/scripts/`, `/.github/prompts/`, `/.github/instructions/`, `/.github/skills/`.
 
 Mapa de bootstrap: `workflow/templates/bootstrap-manifest.md`.
 
@@ -43,19 +43,19 @@ Mapa de bootstrap: `workflow/templates/bootstrap-manifest.md`.
 1. Abrir workspace com este repo + **projeto alvo**.
 2. Iniciar pelo **orchestrator** — classificar `feature` | `refactor` | `bugfix`.
 3. **Bootstrap** se `/.github/` incompleto: `workflow/prompts/bootstrap-target-project.prompt.md`.
-4. Definir `stack.md` com `status: defined` antes de implementar.
+4. Definir `/.github/stack.md` com `status: defined` antes de implementar.
 5. **BMAD** no alvo (sequência): business brief → model analysis → architecture plan → decision log → execution plan. Ver `workflow/workflow/01-bmad-lifecycle.md` e `workflow/prompts/create-bmad-plan.prompt.md`.
-6. Obter gates **APPROVED** (architect + techlead) antes de codar.
+6. Obter `status: APPROVED` em `/.github/gates/architect-approval.md` e `/.github/gates/techlead-approval.md` antes de codar (política: `workflow/workflow/09-approval-gates-policy.md`).
 7. **Handoff:** atualizar memory, registrar evidence, self-consistency `pass`.
 
 **Gates (hard stop):**
 
 | Gate | Arquivo no alvo | Condição |
 |------|-----------------|----------|
-| Stack | `stack.md` | `status: defined` |
-| Arquitetura | `gates/architect-approval.md` | `status: APPROVED` |
-| Tech lead | `gates/techlead-approval.md` | `status: APPROVED` |
-| Handoff | memory + self-consistency | último `self-consistency` em `validation-history.md` = `pass` e sem blocker crítico `open` |
+| Stack | `/.github/stack.md` | `status: defined` |
+| Arquitetura | `/.github/gates/architect-approval.md` | `status: APPROVED` |
+| Tech lead | `/.github/gates/techlead-approval.md` | `status: APPROVED` |
+| Handoff | `/.github/memory/` + self-consistency | último `self-consistency` em `/.github/memory/validation-history.md` = `pass` e sem blocker crítico `open` |
 
 Detalhe: `workflow/workflow/00-agentic-workflow-overview.md` · roteamento: `02-agent-routing-policy.md` · catálogo: `10-document-catalog.md` · diagrama: `13-workflow-diagram.md`.
 

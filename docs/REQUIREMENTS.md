@@ -9,9 +9,9 @@ Sistema agentic workflow para desenvolvimento backend com GitHub Copilot / VS Co
    - **Projeto workflow** — motor da esteira: políticas, agentes, prompts, skills, instructions e **apenas templates** de estado.
    - **Projeto alvo** — aplicação a construir ou refatorar; todo estado operacional fica em `/<projeto-alvo>/.github/`.
 3. **Bootstrap obrigatório** — a sessão só começa após o agente (via orchestrator) instanciar artefatos no projeto alvo a partir dos templates (memory, evidence, BMAD, stack, gates, etc.).
-4. **Gate de stack** — nenhum agente (exceto orchestrator/bootstrap) prossegue sem `stack.md` com `status: defined`.
+4. **Gate de stack** — nenhum agente (exceto orchestrator/bootstrap) prossegue sem `/.github/stack.md` (no projeto alvo) com `status: defined`.
 5. **Entrada pelo orchestrator** — nem toda atividade começa no PO; o orchestrator classifica o trabalho e roteia (refino de história, arquitetura, implementação, etc.).
-6. **Gate de aprovação** — desenvolvimento só após `architect-approved` e `techlead-approved`; bloqueios de segurança/fragilidade exigem retorno ao refinamento.
+6. **Gate de aprovação** — desenvolvimento só após `/.github/gates/architect-approval.md` e `/.github/gates/techlead-approval.md` com `status: APPROVED` (conceito equivalente ao de aprovação formal de arquitetura e de tech lead); bloqueios de segurança/fragilidade exigem retorno ao refinamento.
 7. **Memória antes do handoff** — cada etapa concluída persiste estado no projeto alvo e executa self-consistency antes do handoff.
 
 ---

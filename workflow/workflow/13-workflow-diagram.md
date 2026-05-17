@@ -21,7 +21,9 @@ flowchart TD
   RouteF --> PO[po-agent opcional]
   RouteF --> Arch[architect-agent]
   RouteR --> Arch
-  RouteB --> TLdirect[techlead-agent]
+  RouteB --> BfGates{Gates architect+techlead já APPROVED?}
+  BfGates -->|não| TLdirect[techlead-agent]
+  BfGates -->|sim| ReqCheck
   PO --> Arch
   Arch --> GateA{architect APPROVED?}
   GateA -->|BLOCKED| Refine[Refinamento / po-agent / usuário]
@@ -49,5 +51,6 @@ flowchart TD
 
 - **Hard stop:** stack não `defined`; gate `BLOCKED`; requisito ambíguo bloqueante; self-consistency `fail`
 - **Complexidade:** demandas amplas usam rubrica objetiva antes do plano/decomposição
-- **Handoff:** sempre após memory + último `self-consistency` em `validation-history.md` = `pass`
+- **Handoff:** sempre após memory + último `self-consistency` em `/.github/memory/validation-history.md` = `pass`
+- **Bugfix:** ramo alinhado a `02-agent-routing-policy.md` — com gates já `APPROVED`, o orchestrator pode saltar novo ciclo tech lead e ir a `ReqCheck` → memory/self-consistency antes do developer; sem gates, seguir `TLdirect` → `GateT` (pré-condições completas em `02`).
 - **Projeto alvo:** todos os artefatos de estado em `/.github/`

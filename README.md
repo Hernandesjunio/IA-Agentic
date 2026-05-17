@@ -26,9 +26,9 @@ Repositório **motor (stateless)** da esteira agentic para desenvolvimento backe
 
 ## Gates e handoff (resumo)
 
-- **Stack:** `stack.md` com `status: defined`.
-- **Arquitetura / tech lead:** `gates/architect-approval.md` e `gates/techlead-approval.md` com `status: APPROVED` antes de implementar.
-- **Handoff:** memory atualizada, evidence, último **self-consistency** `pass` em `memory/validation-history.md`.
+- **Stack:** `/.github/stack.md` com `status: defined`.
+- **Arquitetura / tech lead:** `/.github/gates/architect-approval.md` e `/.github/gates/techlead-approval.md` com `status: APPROVED` antes de implementar (semântica: `workflow/workflow/09-approval-gates-policy.md`).
+- **Handoff:** memory e evidence no alvo atualizados; último **self-consistency** `pass` em `/.github/memory/validation-history.md` (protocolo: `workflow/workflow/03-handoff-protocol.md`).
 
 Detalhe completo dos agentes, skills, prompts, políticas de memory/evidence e scripts de validação: **[`AGENTS.md`](AGENTS.md)**.
 

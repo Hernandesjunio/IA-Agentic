@@ -2,6 +2,8 @@
 
 Execute **antes de cada handoff** no projeto alvo.
 
+**Paths:** os itens em **Verificar** usam nomes curtos (`stack.md`, `gates/*`, `memory/*`, …). No projeto alvo, estes artefactos vivem sob `/.github/` (ex.: `/.github/stack.md`, `/.github/gates/`, `/.github/memory/validation-history.md`). Mapa de cópia: `workflow/templates/bootstrap-manifest.md`.
+
 ## Verificar
 
 1. `stack.md` — campos coerentes com `project-facts.md`

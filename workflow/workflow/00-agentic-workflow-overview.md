@@ -17,10 +17,10 @@ Toda sessão começa no **orchestrator-agent**, que:
 
 | Gate | Arquivo no projeto alvo | Condição |
 |------|-------------------------|----------|
-| Stack | `stack.md` | `status: defined` |
-| Arquitetura | `gates/architect-approval.md` | `status: APPROVED` |
-| Tech lead | `gates/techlead-approval.md` | `status: APPROVED` |
-| Handoff | memory + self-consistency | último `self-consistency` em `validation-history.md` = `pass` e sem blocker crítico `open` |
+| Stack | `/.github/stack.md` | `status: defined` |
+| Arquitetura | `/.github/gates/architect-approval.md` | `status: APPROVED` |
+| Tech lead | `/.github/gates/techlead-approval.md` | `status: APPROVED` |
+| Handoff | `/.github/memory/` + self-consistency | último `self-consistency` em `/.github/memory/validation-history.md` = `pass` e sem blocker crítico `open` |
 
 ## Roteamento
 

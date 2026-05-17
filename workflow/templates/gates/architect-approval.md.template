@@ -11,6 +11,8 @@ updated_by: architect-agent
 
 - [ ] Plano arquitetural completo em `bmad/architecture-plan-template.md`
 - [ ] Alinhado com `stack.md` (`status: defined`)
+- [ ] Camadas, boundaries e direção de dependência definidos
+- [ ] Critérios SOLID/Clean Architecture aplicáveis registrados
 - [ ] Riscos de segurança mitigados ou aceitos pelo usuário
 - [ ] Sem fragilidade crítica não documentada
 

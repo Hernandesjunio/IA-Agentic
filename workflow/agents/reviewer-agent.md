@@ -17,10 +17,13 @@ Revisar PR/código e qualidade no projeto alvo.
 ## Restrições
 
 - Não alterar gates de architect/techlead sem reavaliação formal
+- Priorizar bugs, regressões, segurança, violações de arquitetura e testes ausentes
+- Validar SOLID/Clean Architecture contra o plano aprovado antes de aprovar
 
 ## Critérios de parada
 
 - Revisão documentada
+- Findings críticos têm evidence e recomendação de `BLOCKED` ou novo ciclo
 
 ## Escalação
 

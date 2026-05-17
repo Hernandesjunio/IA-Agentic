@@ -15,8 +15,12 @@ Revisar alterações de código (PR ou diff) no projeto alvo.
 ## Checklist
 
 - [ ] Alinhado ao escopo da tarefa em `task-memory.md`
+- [ ] Sem violação de camadas, boundaries ou direção de dependência aprovada
+- [ ] SOLID aplicado onde reduz acoplamento real; sem abstrações artificiais
 - [ ] Testes presentes e passando
+- [ ] Contratos públicos, DTOs, ProblemDetails e OpenAPI coerentes com stack
 - [ ] Sem secrets hardcoded
+- [ ] Riscos OWASP/API e autorização revisados quando houver rota pública
 - [ ] Logging/observabilidade conforme instructions
 - [ ] Sem violação de decisões em `decision-memory.md`
 

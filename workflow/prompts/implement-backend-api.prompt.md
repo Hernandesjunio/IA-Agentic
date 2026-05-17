@@ -16,9 +16,11 @@ Implementar API .NET no **repositório da aplicação** (não em `.github/`).
 ## Passos
 
 1. Ler `project-facts.md` e evidence existente.
-2. Implementar somente o escopo da tarefa.
-3. Executar build/test; registrar em `command-execution-report-template.md`.
-4. Atualizar task → `done` ou `blocked` com `blocker-declaration-template.md`.
+2. Confirmar boundaries aprovados: Domain/Application sem dependência de Infrastructure/API.
+3. Implementar somente o escopo da tarefa usando DI e contratos/DTOs conforme architecture plan.
+4. Atualizar OpenAPI/ProblemDetails/versionamento quando a stack exigir.
+5. Executar build/test/format; registrar em `command-execution-report-template.md`.
+6. Atualizar task → `done` ou `blocked` com `blocker-declaration-template.md`.
 
 ## Saída
 

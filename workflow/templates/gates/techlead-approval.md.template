@@ -14,8 +14,10 @@ updated_by: techlead-agent
 ## Critérios para APPROVED
 
 - [ ] `bmad/execution-plan-template.md` preenchido
+- [ ] Complexidade, técnica, confidence e blockers registrados
 - [ ] Tarefas atômicas em `memory/task-memory.md`
 - [ ] Testes e observabilidade contemplados no plano
+- [ ] Validações `run-tests`, `check-format` e evidence planejadas
 - [ ] Compatível com `stack.md`
 
 ## Bloqueios (se BLOCKED)

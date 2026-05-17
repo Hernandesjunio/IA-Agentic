@@ -16,7 +16,7 @@ Gere ou atualize o pacote BMAD no **projeto alvo** (`/.github/bmad/`).
 
 1. Preencher `business-brief-template.md` se ausente ou incompleto.
 2. Preencher `model-analysis-template.md` se houver domínio/dados novos.
-3. Esboçar `architecture-plan-template.md` (architect valida depois).
+3. Esboçar `architecture-plan-template.md` com camadas, boundaries, SOLID/Clean Architecture, segurança e perguntas abertas bloqueantes.
 4. Registrar decisões iniciais em `decision-log-template.md`.
 5. Não preencher `execution-plan-template.md` sem architect APPROVED.
 

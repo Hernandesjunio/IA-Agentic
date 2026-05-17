@@ -1,6 +1,18 @@
 ---
 name: po-agent
 description: 'Negócio, product owner e business brief no ciclo BMAD.'
+handoff:
+  typical_next:
+    - architect-agent
+  alternate_next:
+    - orchestrator-agent
+  requires_gates: []
+  requires_stack: defined
+  handoff_artifacts:
+    - bmad/business-brief
+    - bmad/model-analysis
+    - memory/unresolved-questions.md
+  specialist: false
 ---
 
 # po-agent

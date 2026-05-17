@@ -1,6 +1,22 @@
 ---
 name: devops-agent
 description: 'CI/CD, infraestrutura e automação de pipeline.'
+handoff:
+  typical_next:
+    - techlead-agent
+    - orchestrator-agent
+  alternate_next:
+    - architect-agent
+  requires_gates: []
+  requires_stack: defined
+  handoff_artifacts:
+    - stack.md
+    - evidence/
+  specialist: true
+  triggers:
+    - pipeline_deploy
+    - ci_cd_environment
+    - ci_secrets_artifacts
 ---
 
 # devops-agent

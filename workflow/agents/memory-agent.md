@@ -1,6 +1,18 @@
 ---
 name: memory-agent
 description: 'Atualização consistente de memory, validation-history e handoff.'
+handoff:
+  role: handoff-support
+  typical_next:
+    - orchestrator-agent
+  requires_gates: []
+  requires_stack: any
+  handoff_artifacts:
+    - memory/*
+    - memory/validation-history.md
+  specialist: false
+  triggers:
+    - pre_handoff_any_agent
 ---
 
 # memory-agent

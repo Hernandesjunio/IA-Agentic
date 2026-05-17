@@ -1,6 +1,21 @@
 ---
 name: orchestrator-agent
 description: 'Classificar feature/refactor/bugfix, bootstrap no alvo, validar gates e rotear o próximo agente.'
+handoff:
+  typical_next:
+    - po-agent
+    - architect-agent
+    - techlead-agent
+    - backend-developer-agent
+  requires_gates: []
+  requires_stack: any
+  handoff_artifacts:
+    - workflow-state.md
+    - stack.md
+    - gates/*
+    - memory/unresolved-questions.md
+    - memory/validation-history.md
+  specialist: false
 ---
 
 # orchestrator-agent

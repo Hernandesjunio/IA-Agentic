@@ -1,6 +1,24 @@
 ---
 name: test-agent
 description: 'Estratégia e qualidade de testes automatizados.'
+handoff:
+  typical_next:
+    - backend-developer-agent
+    - techlead-agent
+    - reviewer-agent
+  requires_gates:
+    - path: gates/techlead-approval.md
+      status: APPROVED
+  requires_stack: defined
+  handoff_artifacts:
+    - bmad/execution-plan
+    - memory/task-memory.md
+    - evidence/
+  specialist: true
+  triggers:
+    - test_strategy_coverage
+    - flaky_tests
+    - acceptance_gaps
 ---
 
 # test-agent

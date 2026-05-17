@@ -1,6 +1,22 @@
 ---
 name: techlead-agent
 description: 'Plano de execução, decomposição técnica e gate de tech lead.'
+handoff:
+  typical_next:
+    - backend-developer-agent
+  alternate_next:
+    - architect-agent
+    - po-agent
+    - orchestrator-agent
+  requires_gates:
+    - path: gates/architect-approval.md
+      status: APPROVED
+  requires_stack: defined
+  handoff_artifacts:
+    - bmad/execution-plan
+    - memory/task-memory.md
+    - gates/techlead-approval.md
+  specialist: false
 ---
 
 # techlead-agent

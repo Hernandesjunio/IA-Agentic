@@ -1,6 +1,25 @@
 ---
 name: reviewer-agent
 description: 'Revisão de código, PR e aderência ao escopo em task-memory.'
+handoff:
+  typical_next:
+    - orchestrator-agent
+  alternate_next:
+    - backend-developer-agent
+    - security-agent
+  requires_gates:
+    - path: gates/architect-approval.md
+      status: APPROVED
+    - path: gates/techlead-approval.md
+      status: APPROVED
+  requires_stack: defined
+  handoff_artifacts:
+    - memory/task-memory.md
+    - evidence/
+  specialist: true
+  triggers:
+    - code_delivered
+    - pr_or_diff_available
 ---
 
 # reviewer-agent

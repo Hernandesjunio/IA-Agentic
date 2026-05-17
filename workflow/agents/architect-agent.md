@@ -1,6 +1,18 @@
 ---
 name: architect-agent
 description: 'Plano arquitetural, ADRs e gate de arquitetura.'
+handoff:
+  typical_next:
+    - techlead-agent
+  alternate_next:
+    - po-agent
+    - orchestrator-agent
+  requires_gates: []
+  requires_stack: defined
+  handoff_artifacts:
+    - bmad/architecture-plan
+    - gates/architect-approval.md
+  specialist: false
 ---
 
 # architect-agent

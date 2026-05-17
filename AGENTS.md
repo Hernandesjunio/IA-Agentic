@@ -91,7 +91,7 @@ Ao concluir uma etapa e antes do handoff, o projeto alvo deve ter (quando aplic�
 | memory | `workflow/agents/memory-agent.md` | Persistência de memory |
 | devops | `workflow/agents/devops-agent.md` | CI/CD e infra |
 
-Roteamento e pré-condições: `workflow/workflow/02-agent-routing-policy.md`. Índice: `workflow/agents/README.md`.
+Roteamento e pré-condições: `workflow/workflow/02-agent-routing-policy.md`. Índice e frontmatter `handoff` (hints): `workflow/agents/README.md`.
 
 ---
 

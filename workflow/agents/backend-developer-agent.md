@@ -1,6 +1,24 @@
 ---
 name: backend-developer-agent
 description: 'Implementação backend (.NET) após gates APPROVED e stack definida.'
+handoff:
+  typical_next:
+    - reviewer-agent
+    - test-agent
+  alternate_next:
+    - techlead-agent
+    - architect-agent
+    - orchestrator-agent
+  requires_gates:
+    - path: gates/architect-approval.md
+      status: APPROVED
+    - path: gates/techlead-approval.md
+      status: APPROVED
+  requires_stack: defined
+  handoff_artifacts:
+    - memory/task-memory.md
+    - evidence/
+  specialist: false
 ---
 
 # backend-developer-agent

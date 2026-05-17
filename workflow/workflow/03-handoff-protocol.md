@@ -20,6 +20,8 @@ Segundo passo que compara:
 
 ## Pacote de handoff
 
+Hints declarativos por agente (opcional): frontmatter `handoff` em `workflow/agents/*.md` — ver `workflow/agents/README.md`. Não substituem esta política nem `workflow-state.md` no alvo.
+
 Entregar ao próximo agente:
 
 - Caminho do projeto alvo

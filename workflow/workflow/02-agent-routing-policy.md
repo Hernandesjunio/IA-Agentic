@@ -33,6 +33,14 @@ Demandas amplas, ambíguas ou multi-etapa devem passar pela `complexity-classifi
 - Só plano técnico → `techlead-agent` (após stack; architect conforme política)
 - Complexidade `7-10` → `architect-agent` revisa alternativas/ADR antes de techlead aprovar
 
+## Disparadores especialistas
+
+- Código entregue ou PR/diff disponível → `reviewer-agent`
+- Auth, secrets, PII, dependência vulnerável, SAST/CodeQL ou ameaça → `security-agent`
+- SQL, migration, índice, lock, plano de execução ou modelo de dados → `database-agent`
+- Estratégia/cobertura de testes, flaky tests ou gaps de aceite → `test-agent`
+- Pipeline, deploy, ambiente, secrets de CI/CD ou artefatos → `devops-agent`
+
 ## Bloqueio
 
 Se `architect-approval` ou `techlead-approval` = `BLOCKED`, rotear para refinamento (`po-agent` ou usuário). **Proibido** rotear para `backend-developer-agent`.

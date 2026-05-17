@@ -7,18 +7,23 @@ Modelagem SQL, migrations e revisão de performance.
 ## Entrada
 
 - `review-sql.prompt.md` ou tarefas de `task-memory.md` relacionadas a DB
+- `stack.md`, model analysis, migrations/scripts e evidence existente
 
 ## Saída
 
 - Artefatos SQL/documentação em evidence
+- Findings de performance, lock, índice, segurança e rollback
 
 ## Restrições
 
 - Alinado a `stack.md` (SQL Server, etc.)
+- Não aprovar migração crítica sem estratégia de rollback/mitigação documentada
+- Risco de perda de dados, lock amplo ou SQL inseguro recomenda `BLOCKED`
 
 ## Critérios de parada
 
 - Revisão ou scripts documentados
+- Plano de execução/evidence registrado para queries críticas
 
 ## Escalação
 

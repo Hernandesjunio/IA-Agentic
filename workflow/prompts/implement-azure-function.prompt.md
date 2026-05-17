@@ -15,8 +15,10 @@ Mesmas de `implement-backend-api.prompt.md` + `stack.md` indica Azure Functions.
 
 1. Trigger e binding conforme stack (HTTP, Timer, Queue, etc.).
 2. Configuração via `IConfiguration` / Key Vault conforme `stack.md`.
-3. Testes de integração se definidos no execution plan.
-4. Evidence: comandos `func` / `dotnet test` executados.
+3. Idempotência, retry/timeout e poison/dead-letter path quando houver mensageria.
+4. Observabilidade com correlation id e logs sem payload sensível.
+5. Testes de integração se definidos no execution plan.
+6. Evidence: comandos `func` / `dotnet test` executados.
 
 ## Saída
 

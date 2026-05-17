@@ -9,6 +9,8 @@
 
 - Documentar trigger/binding em comentário ou README da function.
 - Idempotência em processamento de filas.
+- Poison/dead-letter path definido para mensagens não processáveis.
+- Timeouts e retries explícitos quando houver chamada externa.
 
 ## DI
 
@@ -17,6 +19,7 @@
 ## Observabilidade
 
 - Application Insights se na stack; correlation id em logs.
+- Logar trigger id/message id sem PII ou payload sensível.
 
 ## Deploy
 
